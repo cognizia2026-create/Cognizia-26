@@ -14,19 +14,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=Poppins:wght@500;600&family=Montserrat:wght@400;700&family=Playfair+Display:wght@400;700&family=Roboto:wght@400;700&family=Lato:wght@400;700&family=Abril+Fatface&family=Raleway:wght@400;700&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    /* CREAM & WHITE THEME FOR HIGH-CONTRAST LOGO VISIBILITY */
-    --dark: #FFFDF7;
-    --off: #F7F4EC;
-    --card: #FFFFFF;
-    --teal: #0369A1;
-    --lime: #2563EB;
-    --hover-accent: #DC2626;
-    --text: #0F172A;
-    --muted: #475569;
-    --border: rgba(15, 23, 42, 0.12);
-    --gold: #FFD700;
-    --silver: #C0C0C0;
-    --bronze: #cd7f32;
+    /* LOGO-MATCHED PALETTE: Pearl Sky/Cream (#F6FAFD), Deep Ocean Teal (#0A4158), Warm Gold (#D97706), Crimson Hover (#C62828) */
+    --dark: #F6FAFD;
+    --off: #EDF4F9;
+    --card: rgba(255, 255, 255, 0.92);
+    --teal: #0A4158;
+    --lime: #D97706;
+    --hover-accent: #0284C7;
+    --text: #0A2538;
+    --muted: #4B6478;
+    --border: rgba(10, 65, 88, 0.14);
+    --gold: #B45309;
+    --silver: #475569;
+    --bronze: #9A3412;
     --red: #FF2121;
     --blue: #4d9fff;
     --brown: #a65628;
@@ -36,7 +36,7 @@
     --pink: #FF00AE; 
     --newbrown: #FFFF03;
     --oggreen: #1EF505; 
-    --bronze: #CD7F32; }
+    --bronze: #9A3412; }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -258,16 +258,28 @@
   }
 .hero-bg {
   position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(125deg, #FFFFFF 0%, #E0F2FE 28%, #FEF3C7 56%, #FCE7F3 78%, #F0F9FF 100%);
+  background-size: 300% 300%;
+  animation: cogniziaGradientFlow 11s ease-in-out infinite;
+}
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
   background:
-    radial-gradient(circle at 18% 20%, rgba(3, 105, 161, 0.08) 0%, transparent 45%),
-    radial-gradient(circle at 82% 80%, rgba(217, 119, 6, 0.08) 0%, transparent 45%),
-    linear-gradient(160deg, #FFFFFF 0%, #FDFBF5 50%, #F5EFE2 100%);
+    radial-gradient(circle at 18% 25%, rgba(10, 65, 88, 0.09) 0%, transparent 48%),
+    radial-gradient(circle at 82% 75%, rgba(217, 119, 6, 0.11) 0%, transparent 48%);
+  pointer-events: none;
+}
+@keyframes cogniziaGradientFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
   .hero-tag {
     display: inline-flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap;
-    background: rgba(0,229,255,0.12); color: var(--teal);
-    border: 1px solid rgba(0,229,255,0.3);
+    background: rgba(10,65,88,0.08); color: var(--teal);
+    border: 1px solid rgba(10,65,88,0.22); font-weight: 700;
     font-size:.90rem;
     letter-spacing: 0.1em; padding: 8px 24px; border-radius: 100px;
     margin: 24px auto 12px; position: relative; z-index: 1;
@@ -343,7 +355,7 @@
 .stat:hover{
     transform:translateY(-4px);
     border-color: var(--hover-accent);
-    box-shadow:0 8px 32px rgba(244,63,94,0.22),0 0 0 1px rgba(244,63,94,0.45);
+    box-shadow:0 8px 32px rgba(2,132,199,0.22),0 0 0 1px rgba(2,132,199,0.45);
 }
 
 /* ── NAV BOX BUTTONS ── */
@@ -389,7 +401,7 @@
 
 .nav-box-btn:hover {
   transform: translateY(-4px) scale(1.04);
-  box-shadow: 0 10px 30px rgba(244,63,94,0.22);
+  box-shadow: 0 10px 30px rgba(2,132,199,0.22);
   border-color: var(--hover-accent);
 }
 
@@ -458,7 +470,7 @@ a.nav-box-btn, a.nav-box-btn:hover, a.nav-box-btn:visited {
   display: none;
   position: fixed;
   inset: 0;
-  background: var(--dark);
+  background: linear-gradient(160deg, #FFFFFF 0%, #F0F9FF 50%, #F6FAFD 100%);
   z-index: 500;
   overflow-y: auto;
   animation: overlayIn 0.35s cubic-bezier(0.4,0,0.2,1) both;
@@ -502,7 +514,7 @@ a.nav-box-btn, a.nav-box-btn:hover, a.nav-box-btn:visited {
   transition: background 0.2s, transform 0.2s;
 }
 .overlay-back:hover {
-  background: rgba(244,63,94,0.16);
+  background: rgba(2,132,199,0.16);
   border-color: var(--hover-accent);
   color: var(--hover-accent);
   transform: translateX(-3px);
@@ -659,7 +671,7 @@ a.nav-box-btn, a.nav-box-btn:hover, a.nav-box-btn:visited {
   .stat-num {
     font-family: 'Helvetica', sans-serif;
     font-size: 1.8rem; font-weight: 900;
-    background: linear-gradient(135deg, var(--lime), var(--teal));
+    background: linear-gradient(135deg, #0A4158, #0284C7);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
   .stat-label { font-size:.62rem; color: var(--muted); font-weight:600;
@@ -773,21 +785,21 @@ a.nav-box-btn, a.nav-box-btn:hover, a.nav-box-btn:visited {
     transition: transform 0.2s, border-color 0.2s;
     position: relative; overflow: hidden;
   }
-  .team-card:hover { transform: translateY(-2px); border-color: #333; }
-  .team-card.rank-1 { border-color: rgba(240,180,41,0.3); }
+  .team-card:hover { transform: translateY(-2px); border-color: var(--hover-accent); }
+  .team-card.rank-1 { background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 100%); border-color: rgba(217,119,6,0.38); box-shadow: 0 6px 22px rgba(217,119,6,0.08); }
   .team-card.rank-1::before {
     content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-    background: linear-gradient(90deg, var(--gold), transparent);
+    background: linear-gradient(90deg, #D97706, #F59E0B);
   }
-  .team-card.rank-2 { border-color: rgba(160,174,192,0.3); }
+  .team-card.rank-2 { background: linear-gradient(135deg, #F1F5F9 0%, #FFFFFF 100%); border-color: rgba(71,85,105,0.3); box-shadow: 0 6px 22px rgba(15,23,42,0.06); }
   .team-card.rank-2::before {
     content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-    background: linear-gradient(90deg, var(--silver), transparent);
+    background: linear-gradient(90deg, #334155, #64748B);
   }
-  .team-card.rank-3 { border-color: rgba(205,127,50,0.3); }
+  .team-card.rank-3 { background: linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 100%); border-color: rgba(194,65,12,0.3); box-shadow: 0 6px 22px rgba(194,65,12,0.06); }
   .team-card.rank-3::before {
     content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-    background: linear-gradient(90deg, var(--bronze), transparent);
+    background: linear-gradient(90deg, #9A3412, #EA580C);
   }
   .rank-icon { font-size: 1.8rem; flex-shrink: 0; }
 
@@ -1258,7 +1270,7 @@ a.nav-box-btn, a.nav-box-btn:hover, a.nav-box-btn:visited {
 </head>
 <body>
 
-<nav style="position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 5%;background:rgba(255,253,247,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(15,23,42,0.1);">
+<nav style="position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 5%;background:rgba(255,255,255,0.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(10,65,88,0.12);">
   <div id="scroll-progress-bar"></div>
   <a href="#home" style="text-decoration:none;color:#0F172A;font-family:'Poppins',sans-serif;font-weight:700;font-size:17px;">Cognizia</a>
   <button id="sidebar-toggle" onclick="openSidebar()" aria-label="Open menu">
@@ -1984,9 +1996,9 @@ function showFpParticipants() {
   }
 
   const medals = [
-    { emoji:'🥇', label:'1ST PLACE', color:'var(--gold)',   bg:'rgba(255,215,0,0.1)',   border:'rgba(255,215,0,0.35)',   pos:'1ST' },
-    { emoji:'🥈', label:'2ND PLACE', color:'var(--silver)', bg:'rgba(192,192,192,0.1)', border:'rgba(192,192,192,0.35)', pos:'2ND' },
-    { emoji:'🥉', label:'3RD PLACE', color:'var(--bronze)', bg:'rgba(205,127,50,0.1)',  border:'rgba(205,127,50,0.35)',  pos:'3RD' },
+    { emoji:'🥇', label:'1ST PLACE', color:'#B45309', bg:'#FFFBEB', border:'rgba(217,119,6,0.4)',  pos:'1ST' },
+    { emoji:'🥈', label:'2ND PLACE', color:'#334155', bg:'#F1F5F9', border:'rgba(71,85,105,0.35)', pos:'2ND' },
+    { emoji:'🥉', label:'3RD PLACE', color:'#9A3412', bg:'#FFF7ED', border:'rgba(194,65,12,0.35)', pos:'3RD' },
   ];
 
   const cardsHtml = winners.map((w, i) => `
@@ -2186,9 +2198,9 @@ if (!track || !dotsWrap) return;
       const pos = index + 1;
       const pct = Math.round((team.score / maxScore) * 100);
       let rankClass = '', rankIcon = '🏅', borderColor = 'rgba(0,229,255,0.18)', nameColor = '#F1F5F9', barBg = 'var(--teal)';
-      if (pos === 1) { rankClass = 'rank-1'; rankIcon = '🏆'; borderColor = 'rgba(255,215,0,0.35)'; nameColor = 'var(--gold)'; barBg = 'var(--gold)'; }
-      else if (pos === 2) { rankClass = 'rank-2'; rankIcon = '🥈'; borderColor = 'rgba(192,192,192,0.35)'; nameColor = 'var(--silver)'; barBg = 'var(--silver)'; }
-      else if (pos === 3) { rankClass = 'rank-3'; rankIcon = '🥉'; borderColor = 'rgba(205,127,50,0.35)'; nameColor = 'var(--bronze)'; barBg = 'var(--bronze)'; }
+      if (pos === 1) { rankClass = 'rank-1'; rankIcon = '🏆'; borderColor = 'rgba(217,119,6,0.4)'; nameColor = '#B45309'; barBg = 'linear-gradient(90deg, #B45309, #F59E0B)'; }
+      else if (pos === 2) { rankClass = 'rank-2'; rankIcon = '🥈'; borderColor = 'rgba(71,85,105,0.35)'; nameColor = '#334155'; barBg = 'linear-gradient(90deg, #334155, #64748B)'; }
+      else if (pos === 3) { rankClass = 'rank-3'; rankIcon = '🥉'; borderColor = 'rgba(194,65,12,0.35)'; nameColor = '#9A3412'; barBg = 'linear-gradient(90deg, #9A3412, #EA580C)'; }
 
       const currentWidth = hasAnimated ? `${pct}%` : '0%';
       const currentScore = hasAnimated ? team.score : 0;
