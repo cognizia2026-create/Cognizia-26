@@ -1,0 +1,2456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+       <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet"/>
+       <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous"/>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cognizia</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=Poppins:wght@500;600&family=Montserrat:wght@400;700&family=Playfair+Display:wght@400;700&family=Roboto:wght@400;700&family=Lato:wght@400;700&family=Abril+Fatface&family=Raleway:wght@400;700&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* 3 CORE THEME COLORS: Deep Navy (#0A0E1A), Electric Cyan (#00E5FF), Royal Violet (#8B5CF6) */
+    --dark: #0A0E1A;
+    --off: #0F1528;
+    --card: #131B33;
+    --teal: #00E5FF;
+    --lime: #8B5CF6;
+    --hover-accent: #F43F5E;
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+    --border: rgba(0, 229, 255, 0.16);
+    --gold: #FFD700;
+    --silver: #C0C0C0;
+    --bronze: #cd7f32;
+    --red: #FF2121;
+    --blue: #4d9fff;
+    --brown: #a65628;
+    --purple: #AF15D1;
+    --lemonteal: #B2F40B;
+    --darkorange: #F0850A; 
+    --pink: #FF00AE; 
+    --newbrown: #FFFF03;
+    --oggreen: #1EF505; 
+    --bronze: #CD7F32; }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+ body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', 'Roboto';
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLL PROGRESS BAR ─── */
+  #scroll-progress-bar {
+    position: fixed;
+    bottom: -1px;
+    top: 69px;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--lime));
+    border-radius: 0 2px 2px 0;
+    box-shadow: 0 0 8px var(--teal), 0 0 16px rgba(139,92,246,0.4);
+    transition: width 0.08s linear;
+    z-index: 101;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 5%;
+    background: rgba(10,14,26,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'poppins', sans-serif; font-weight: 800; font-size: 1.3rem;
+    letter-spacing: -0.02em;
+  }
+  .logo-blocks { display: flex; gap: 3px; }
+  .logo-block {
+    width: 10px; height: 28px; border-radius: 2px;
+  }
+  .logo-block:nth-child(1) { background: var(--lime); }
+  .logo-block:nth-child(2) { background: var(--teal); width: 14px; }
+  .logo-block:nth-child(3) { background: #2dd4bf; }
+
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.88rem; letter-spacing: 0.03em; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--hover-accent); }
+  .nav-cta {
+    background: var(--teal); color: var(--dark) !important;
+    font-weight: 600; padding: 8px 18px; border-radius: 6px;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .nav-cta:hover { background: var(--hover-accent) !important; color: #fff !important; transform: translateY(-1px); }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; }
+
+  .mobile-menu {
+    display: none; position: fixed; top: 64px; left: 0; right: 0; z-index: 99;
+    background: var(--off); border-bottom: 1px solid var(--border);
+    padding: 20px 5%;
+    flex-direction: column; gap: 20px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    text-decoration: none; color: var(--text); font-size: 1rem;
+    padding: 10px 0; border-bottom: 1px solid var(--border);
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+
+/* ─── SIDEBAR DRAWER MENU ─── */
+#sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 998;
+  backdrop-filter: blur(2px);
+}
+#sidebar-overlay.open { display: block; }
+
+#sidebar-drawer {
+  position: fixed;
+  top: 0; right: -320px;
+  width: 290px;
+  height: auto;
+  min-height: unset;
+  padding-bottom: 28px;
+  z-index: 999;
+  background: #0F1528;
+  border-left: 1px solid rgba(255,255,255,0.07);
+  border-radius: 20px 0 0 20px;
+  box-shadow: -8px 0 40px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  padding: 28px 20px 20px;
+  gap: 6px;
+  transition: right 0.32s cubic-bezier(0.4,0,0.2,1);
+}
+#sidebar-drawer.open { right: 0; }
+
+.sidebar-close {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 1.3rem;
+  cursor: pointer;
+  margin-bottom: 10px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: color 0.2s, background 0.2s;
+}
+.sidebar-close:hover { color: #fff; background: rgba(255,255,255,0.07); }
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #F1F5F9;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background 0.18s, color 0.18s, transform 0.18s;
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+.sidebar-nav-item:hover {
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  transform: translateX(4px);
+  text-decoration: none;
+}
+
+.sidebar-icon {
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+/* Individual icon colors matching your screenshot */
+.sidebar-icon.home    { background: rgba(255,255,255,0.1);  color: #F1F5F9; }
+.sidebar-icon.results { background: rgba(255,165,0,0.15);   color: #f5a623; }
+.sidebar-icon.gallery { background: rgba(77,159,255,0.15);  color: #4d9fff; }
+.sidebar-icon.posters { background: rgba(245,166,35,0.15);  color: #f5a623; }
+.sidebar-icon.about   { background: rgba(175,21,209,0.15);  color: #af15d1; }
+
+.sidebar-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin: 8px 0;
+}
+
+.sidebar-admin {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #888;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background 0.18s, color 0.18s;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  margin-top: auto;
+}
+.sidebar-admin:hover { background: rgba(255,255,255,0.05); color: #ccc; text-decoration: none; }
+.sidebar-icon.admin { background: rgba(255,255,255,0.07); color: #888; }
+
+/* ─── HAMBURGER BUTTON (top-right) ─── */
+#sidebar-toggle {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  width: 42px; height: 42px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 200;
+  position: relative;
+  transition: background 0.2s;
+  margin-left: auto;
+}
+#sidebar-toggle:hover { background: rgba(255,255,255,0.12); }
+#sidebar-toggle span {
+  display: block; width: 18px; height: 2px;
+  background: #F1F5F9; border-radius: 2px;
+}
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 40px 5% 60px;
+    position: relative; overflow: hidden;
+  }
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    linear-gradient(160deg, rgba(0,229,255,0.18) 0%, transparent 40%),
+    linear-gradient(340deg, rgba(139,92,246,0.12) 0%, transparent 45%),
+    #0A0E1A;
+}
+
+  .hero-tag {
+    display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+    background: rgba(0,229,255,0.12); color: var(--teal);
+    border: 1px solid rgba(0,229,255,0.3);
+    font-size:.90rem;
+    letter-spacing: 0.1em; padding:8px; 4px; border-radius: 100px;
+    margin-bottom: 8px; margin-top: 43px; position: relative; z-index: 1;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-title {
+    font-family: 'helvitica', sans-serif; font-weight: 800;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    line-height: 0.95; letter-spacing: -0.04em;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-title .Montserrat { color: var(--teal); }
+  .hero-title .Montserrat  { color: var(--lime); }
+
+  .hero-year {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    color: transparent; -webkit-text-stroke: 2px var(--border);
+    position: relative; z-index: 1;
+  }
+
+
+  /* ── STATS STRIP ── */
+  
+  .stats-strip {        
+    display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+    padding: 10px; 24px;
+    margin-top: 10px;
+    border-top: 40px;
+    border-bottom: 0px;
+    margin-bottom:30px;
+    line-height: 1.2;    
+    /* ── FIX: bring stats above the hero grid ── */
+    position: relative; z-index: 1;
+  }
+  
+.stat{
+    position: relative;
+    min-width: 0px;
+    padding: 6px 24px;
+    border-radius: 14px;
+    background: rgba(0,229,255,0.07);
+    border: 1px solid rgba(0,229,255,0.35);
+    box-shadow: 0 0 30px rgba(0,229,255,0.06);
+    text-align: center;
+    overflow: hidden;
+    transition: all .25s ease;
+}
+
+.stat::before{
+    content:'';
+    position:absolute;
+    left:0;
+    top:0;
+    bottom:0;
+    width:3px;
+    background:linear-gradient(180deg,var(--teal),transparent);
+    border-radius:14px 0 0 14px;
+}
+.stat::after{
+    content:'';
+    position:absolute;
+    right:0;
+    top:0;
+    bottom:0;
+    width:3px;
+    background:linear-gradient(180deg,var(--teal),transparent);
+    border-radius:0 14px 14px 0;
+}
+
+.stat:hover{
+    transform:translateY(-4px);
+    border-color: var(--hover-accent);
+    box-shadow:0 8px 32px rgba(244,63,94,0.22),0 0 0 1px rgba(244,63,94,0.45);
+}
+
+/* ── NAV BOX BUTTONS ── */
+.nav-box-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  padding: 0 5%;
+}
+
+.nav-box-btn {
+  position: relative;
+  width: 100%;
+  height: 140px;
+  border-radius: 18px;
+  background: rgba(0,229,255,0.05);
+  border: 1px solid rgba(0,229,255,0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  overflow: hidden;
+}
+
+.nav-box-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.nav-box-btn:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 10px 30px rgba(244,63,94,0.22);
+  border-color: var(--hover-accent);
+}
+
+.nav-box-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(0,229,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.nav-box-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #F1F5F9;
+  text-transform: uppercase;
+}
+
+.nav-box-icon i {
+  font-size: 1.4rem;
+}
+.nav-box-btn:nth-child(1) .nav-box-icon i { color: #f5a623; } /* trophy - gold */
+.nav-box-btn:nth-child(2) .nav-box-icon i { color: #4d9fff; } /* medal - blue */
+.nav-box-btn:nth-child(3) .nav-box-icon i { color: #4d9fff; } /* gallery - blue */
+.nav-box-btn:nth-child(4) .nav-box-icon i { color: #f5a623; } /* poster - gold */
+
+.nav-box-btn .nav-box-label {
+  text-decoration: none !important;
+}
+a.nav-box-btn, a.nav-box-btn:hover, a.nav-box-btn:visited {
+  text-decoration: none !important;
+  color: #F1F5F9;
+}
+
+/* ── CONFETTI ── */
+.confetti-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 99999;
+  overflow: hidden;
+}
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ═══════════ OVERLAY PAGES ═══════════ */
+.overlay-page {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--dark);
+  z-index: 500;
+  overflow-y: auto;
+  animation: overlayIn 0.35s cubic-bezier(0.4,0,0.2,1) both;
+}
+.overlay-page.active {
+  display: block;
+}
+@keyframes overlayIn {
+  from { opacity: 0; transform: translateY(40px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.overlay-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 5% 60px;
+}
+.overlay-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 32px;
+  padding-top: 10px;
+}
+.overlay-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,229,255,0.08);
+  border: 1px solid rgba(0,229,255,0.25);
+  color: var(--teal);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 100px;
+  cursor: pointer;
+  margin-bottom: 16px;
+  width: fit-content;
+  transition: background 0.2s, transform 0.2s;
+}
+.overlay-back:hover {
+  background: rgba(244,63,94,0.16);
+  border-color: var(--hover-accent);
+  color: var(--hover-accent);
+  transform: translateX(-3px);
+}
+.overlay-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--teal);
+  text-transform: uppercase;
+}
+.overlay-title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 4px 0;
+}
+.overlay-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.overlay-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.overlay-gallery-grid img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+.overlay-gallery-grid img:hover {
+  transform: scale(1.04);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.poster-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+}
+.poster-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  cursor: pointer;
+}
+.poster-actions {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+}
+.poster-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 4px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+.download-btn {
+  background: rgba(0,229,255,0.15);
+  color: #00E5FF;
+  border: 1px solid rgba(0,229,255,0.3);
+}
+.whatsapp-btn {
+  background: rgba(37,211,102,0.15);
+  color: #25d366;
+  border: 1px solid rgba(37,211,102,0.3);
+}
+
+
+/* ── IMAGE LIGHTBOX ── */
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: #000;
+  overflow: hidden;
+  touch-action: none;
+}
+#lightbox.open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#lightbox img {
+  max-width: 95vw;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  animation: lightboxIn 0.25s ease both;
+  display: block;
+  filter: none !important;
+}
+
+@keyframes lightboxIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+#lightbox-back {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,229,255,0.15);
+  border: 1px solid rgba(0,229,255,0.35);
+  color: var(--teal);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 100px;
+  cursor: pointer;
+  z-index: 9999999;
+  transition: background 0.2s;
+}
+#lightbox-back:hover {
+  background: rgba(0,229,255,0.28);
+}
+.overlay-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  border: 1px dashed rgba(0,229,255,0.2);
+  border-radius: 18px;
+  text-align: center;
+}
+
+
+  .stat-num {
+    font-family: 'Helvetica', sans-serif;
+    font-size: 1.8rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--lime), var(--teal));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+  .stat-label { font-size:.6rem; color: var(--white);
+   letter-spacing: .07em; 
+   text-transform: uppercase; 
+   margin-bottom: 3px;
+   line-height:1.2;
+  }
+   .stat-label1 { font-size:.9rem; color: var(--white); letter-spacing: .07em; text-transform: uppercase; margin-bottom:1px; gap: 1px;
+  }
+  .hero-meta {
+    margin-top: 5px;
+    border-top: 10;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .meta-item { 
+  display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+  }
+  .meta-label { font-size:1.1rem; letter-spacing: 0.1em; color: var(--lime); text-transform: uppercase; }
+  .meta-value { font-family: 'Helvetica', sans-serif; font-weight: 900; font-size: 1.5rem;
+     }
+
+  /* ─── INFO BOXES ─── */
+  .info-boxes {  
+    display: flex; justify-content: center;
+    gap: 1px;
+    flex-wrap: wrap; 
+    margin-top: 36px;
+    margin-bottom: 20px;
+    position: relative; z-index: 1;    
+    animation: fadeUp 0.6s 0.35s ease both;
+  }
+
+  .info-box {
+    position: relative; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 6px;
+    padding: 10px 24px 20px 20px;
+    border-radius: 14px;
+    min-width: 160px;
+    margin-right: 20px;
+    margin-bottom: 15px; 
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: default;
+  }
+  .info-box:hover {
+    transform: translateY(-4px);
+  }
+
+  
+  .hero-btns {
+    margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    position:  ; relative; z-index: 1;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .btn-primary {
+    background: rgba(0,229,255,0.07);
+    border: 1px solid rgba(0,229,255,0.35);
+    box-shadow: 0 0 30px rgba(0,229,255,0.06);
+    font-weight: 700; font-size:.8rem; letter-spacing: 0.02em;
+    padding: 14px 28px; border-radius: 8px; border: none; cursor: pointer;
+    
+  }
+ 
+ 
+
+  /* ─── SECTIONS ─── */
+  section { padding: 20px 5%; }
+  .section-tag {
+    font-family: 'Times New Roman', monospace; font-size: 0.7rem;
+    letter-spacing: 0.15em; color: var(--teal); text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'poppins', sans-serif; font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: -0.03em; margin-bottom: 1px;
+  }
+  .section-sub { color: var(--muted); font-size: 1rem; max-width: 560px; line-height: 1.7; margin-bottom: 25px; }
+
+  /* ─── SCOREBOARD ─── */
+  #scoreboard { background: var(--off); }
+
+  .score-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    flex-wrap: wrap; gap: 16px; margin-bottom: 40px;
+  }
+  .team-name {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600; /
+    font-size: 1.2rem; /
+}
+  .score-count {
+    font-family: 'Space Mono', monospace; font-size: 0.8rem; color: var(--teal);
+    display: flex; justify-content: center;
+    background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.2);
+    padding: 6px 14px; border-radius: 100px;
+  }
+
+  .team-cards { display: flex; flex-direction: column; gap: 16px; }
+  .team-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px 28px;
+    display: flex; align-items: center;
+    gap: 20px;
+    transition: transform 0.2s, border-color 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .team-card:hover { transform: translateY(-2px); border-color: #333; }
+  .team-card.rank-1 { border-color: rgba(240,180,41,0.3); }
+  .team-card.rank-1::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .team-card.rank-2 { border-color: rgba(160,174,192,0.3); }
+  .team-card.rank-2::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--silver), transparent);
+  }
+  .team-card.rank-3 { border-color: rgba(205,127,50,0.3); }
+  .team-card.rank-3::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--bronze), transparent);
+  }
+  .rank-icon { font-size: 1.8rem; flex-shrink: 0; }
+
+  /* team-info fills all space after icon */
+  .team-info { flex: 1; min-width: 0; }
+
+  /* Name and score on same row */
+  .team-name-row {
+    display: flex; align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .team-name {
+    font-family: 'poppins', sans-serif; font-weight: 700; font-size: 1.5rem;
+  }
+  .team-card.rank-1 .team-name { color: var(--gold); }
+  .team-card.rank-2 .team-name { color: var(--silver); }
+  .team-card.rank-3 .team-name { color: var(--bronze); }
+
+  .team-score {
+    font-family: 'poppins', sans-serif; font-weight: 800;
+    font-size: 2.2rem;
+  }
+  
+  .team-card.rank-1 .team-score { color: var(--gold); }
+.team-card.rank-2 .team-score { color: var(--silver); }
+.team-card.rank-3 .team-score { color: var(--bronze); }
+
+  /* Bar spans full width of team-info = from name start to score end */
+  .score-bar-wrap {
+    height: 6px; width: 100%; background: rgba(255,255,255,0.06);
+    border-radius: 100px; overflow: hidden; margin-bottom: 6px;
+  }
+  .score-bar {
+    height: 100%; border-radius: 100px;
+    transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .team-card.rank-1 .score-bar { background: var(--gold); }
+  .team-card.rank-2 .score-bar { background: var(--silver); }
+  .team-card.rank-3 .score-bar { background: var(--bronze); }
+
+  .team-pos-label { font-size: 0.75rem; color: var(--muted); }
+
+  /* ─── RESULTS ─── */
+  #results { background: var(--dark); }
+
+  .result-finder {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 32px; margin-bottom: 48px;
+  }
+  .result-finder h3 {
+    font-family: 'poppins', sans-serif; font-weight: 700; font-size: 1.4rem;
+    margin-bottom: 24px;
+  }
+  .finder-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .finder-select {
+    flex: 1; min-width: 200px;
+    background: var(--off); border: 1px solid var(--border);
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    padding: 12px 16px; border-radius: 10px; cursor: pointer;
+    transition: border-color 0.2s; appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center;
+    padding-right: 40px;
+  }
+  .finder-select:focus { outline: none; border-color: var(--teal); }
+
+  .result-output { margin-top: 0; }
+  .result-placeholder {
+    text-align: center; padding: 60px 20px;
+    color: var(--muted); font-size: 0.85rem;
+  }
+
+  /* ─── TICKET-STYLE PARTICIPANT CARDS ─── */
+  .result-cards { display: flex; flex-direction: column; gap: 10px; }
+
+  .result-card {
+    display: flex; align-items: stretch; gap: 0;
+    border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--border);
+    animation: fadeUp 0.4s ease both;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    cursor: default;
+  }
+  .result-card:hover {
+    transform: translateX(6px);
+    border-color: rgba(0,229,255,0.35);
+    box-shadow: 0 4px 24px rgba(0,229,255,0.07);
+  }
+
+  /* Left stub */
+  .ticket-stub {
+    width: 56px; flex-shrink: 0;
+    background: linear-gradient(160deg, rgba(0,229,255,0.14), rgba(139,92,246,0.07));
+    border-right: 1px dashed rgba(0,229,255,0.25);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 64px;
+  }
+  .ticket-num {
+    font-family: 'poppins', sans-serif; font-size: 1rem; font-weight: 700;
+    color: var(--teal);
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    letter-spacing: 0.05em;
+  }
+
+  /* Main body */
+  .ticket-body {
+    flex: 1; padding: 14px 20px;
+    background: var(--card);
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 14px;
+  }
+
+  .result-info { flex: 1; min-width: 0; }
+  .result-name {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600; font-size: 1rem;
+    margin-bottom: 3px; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .result-unit-label {
+    font-size: 0.68rem; font-family: 'poppins', monospace;
+    letter-spacing: 0.08em; color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .ticket-cat-badge {
+    font-size: 0.6rem; font-family: 'poppins', monospace;
+    letter-spacing: 0.1em; padding: 4px 10px; border-radius: 100px;
+    text-transform: uppercase; white-space: nowrap; flex-shrink: 0;
+    background: rgba(0,229,255,0.08); color: var(--teal);
+    border: 1px solid rgba(0,229,255,0.22);
+  }
+
+  /* keep old selectors harmless */
+  .result-rank { display: none; }
+  .result-team { display: none; }
+
+/* ─── VENUE MAP CARD ─── */
+  #venue-map { background: var(--dark); }
+  .venue-map-inner {
+    display: flex; justify-content: center; align-items: flex-start;
+    padding-top: 10px;
+  }
+  .venue-map-card {
+    width: 100%; max-width: 540px;
+    background: var(--card);
+    border: 1px solid rgba(0,229,255,0.25);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(0,229,255,0.1), 0 0 40px rgba(0,229,255,0.08);
+    transition: box-shadow 0.3s ease;
+  }
+  .venue-map-card:hover {
+    box-shadow: 0 0 0 1px rgba(0,229,255,0.35), 0 0 60px rgba(0,229,255,0.14);
+  }
+  .venue-map-visual {
+    height: 220px;
+    background: #0A0E1A;
+    position: relative;
+    overflow: hidden;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.1) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .venue-map-roads {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+  }
+  .venue-map-pin {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -65%);
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .venue-pin-dot {
+    width: 22px; height: 22px;
+    background: var(--teal);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 0 18px var(--teal), 0 0 36px rgba(0,229,255,0.4);
+  }
+  .venue-pin-pulse {
+    position: absolute;
+    width: 44px; height: 44px;
+    border: 2px solid rgba(0,229,255,0.45);
+    border-radius: 50%;
+    top: -11px; left: -11px;
+    animation: venuePinPulse 1.8s ease-out infinite;
+  }
+  .venue-pin-pulse2 {
+    position: absolute;
+    width: 64px; height: 64px;
+    border: 1.5px solid rgba(0,229,255,0.2);
+    border-radius: 50%;
+    top: -21px; left: -21px;
+    animation: venuePinPulse 1.8s ease-out 0.5s infinite;
+  }
+  @keyframes venuePinPulse {
+    0%   { transform: scale(0.7); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+  .venue-map-info {
+    padding: 22px 26px 24px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .venue-map-name {
+    font-family: 'poppins', sans-serif; font-weight: 800;
+    font-size: 1.2rem; color: var(--text);
+  }
+  .venue-map-addr {
+    font-size: 0.85rem; color: var(--muted); line-height: 1.6;
+  }
+  .venue-map-row {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px;
+  }
+  .venue-map-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--teal); color: var(--dark);
+    font-family: 'poppins', sans-serif; font-weight: 700; font-size: 0.8rem;
+    padding: 10px 20px; border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .venue-map-btn:hover { background: var(--lime); transform: translateY(-2px); }
+  .venue-map-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.25);
+    color: var(--teal); font-family: 'Space Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.1em;
+    padding: 8px 14px; border-radius: 8px;
+    text-transform: uppercase;
+  }
+
+  /* ─── PROGRAMMES ─── */
+  #programmes { background: var(--off); }
+  .prog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .prog-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .prog-card:hover { transform: translateY(-3px); border-color: rgba(0,229,255,0.3); }
+  .prog-cat {
+    font-size: 0.65rem; font-family: 'Space Mono', monospace;
+    letter-spacing: 0.12em; color: var(--teal); text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .prog-name { font-family: 'poppins', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
+  .prog-info { font-size: 0.8rem; color: var(--muted); }
+
+  /* ─── TEAMS ─── */
+  #teams { background: var(--dark); }
+  .teams-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .team-detail-card {
+    background: var(--card); border: 3px solid var(--border);
+    border-radius: 12px; padding: 24px; transition: all 0.2s ; margin-bottom: 10px ;
+  }
+  .team-detail-card:hover { transform: translateY(-3px); }
+  .td-name {
+    font-family: 'poppins', sans-serif; font-weight: 800; font-size: 2rem;
+    margin-bottom: 3px;
+  }
+  .td-sub { font-size: .9rem; font-family: 'poppins'; color: var(--muted); letter-spacing: .07em; text-transform: uppercase; margin-top: 8px; margin-bottom: 10px;}
+  .td-name.green { color: var(--teal); }
+  .td-name.blue { color: var(--blue); }
+  .td-name.red { color: var(--red); }
+  .td-name.lightgreen { color: var(--lightgreen); }
+  .td-name.lime { color: var(--lime); }
+  .td-name.purple { color: var(--purple); }
+  .td-count { font-size: 0.8rem; color: var(--muted); margin-bottom: 18px; gap: 2px }
+  .td-bar { height: 6px; border-radius: 100px; margin-bottom: 7px; margin-top:1.1rem; }
+  .td-bar.green { background: var(--teal); }
+  .td-bar.blue { background: var(--blue); }
+  .td-bar.red { background: var(--red); }
+  .td-bar.lime { background: var(--lime); }
+  .td-bar.purple { background: var(--purple); }
+  .td-bar.lemonteal { background: var(--lemonteal); }
+  .td-bar.darkorange { background: var(--darkorange); }
+  .td-bar.pink { background: var(--pink); }
+  .td-bar.newbrown { background: var(--newbrown); }
+  .td-bar.oggreen { background: var(--oggreen); }
+  .td-score-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+  .td-score-val { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2rem; }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--off); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .contact-info p { color: var(--muted); line-height: 1.8; margin-bottom: 24px; }
+  .contact-links { display: flex; flex-direction: column; gap: 12px; }
+  .contact-link {
+    display: flex; align-items: center; gap: 12px;
+    color: var(--text); text-decoration: none;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 18px; transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--hover-accent); color: var(--hover-accent); }
+  .contact-icon { font-size: 1.1rem; }
+  .contact-form { display: flex; flex-direction: column; gap: 14px; }
+  .form-input {
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    padding: 14px 18px; border-radius: 10px; transition: border-color 0.2s;
+  }
+  .form-input:focus { outline: none; border-color: var(--teal); }
+  .form-input::placeholder { color: var(--muted); }
+  textarea.form-input { resize: vertical; min-height: 120px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark); border-top: 1px solid var(--border);
+    padding: 10px 3%;        
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 20px;
+  }
+  .footer-logo { font-family: 'poppins',
+   sans-serif; font-weight: 800; font-size: 1rem; margin-top: 23px; }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--hover-accent); }
+  .footer-copy { color: var(--muted); font-size: 0.4rum;  font-family: 'Space Mono', monospace; margin-bottom: 40px; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Confetti */
+  .confetti-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 200; display: none; }
+  .confetti-piece {
+    position: absolute; width: 10px; height: 10px; border-radius: 2px;
+    animation: confettiFall linear forwards;
+  }
+
+  /* ─── GALLERY CAROUSEL ─── */
+  #gallery { background: var(--dark); padding: 80px 5% 60px; }
+
+  .carousel-wrapper {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(0,229,255,0.25),
+      0 0 35px rgba(0,229,255,0.20),
+      0 0 80px rgba(139,92,246,0.10);
+    margin-top: 32px;
+  }
+
+  .carousel-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+  }
+
+  .carousel-slide {
+    min-width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #111;
+  }
+
+  .carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    image-rendering: high-quality;
+    display: block;
+    transition: transform 0.5s ease;
+    image-rendering: auto;
+    background: #111;
+  }
+
+  .carousel-slide img:hover { transform: scale(1.03); }
+
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(10,14,26,0.75);
+    color: var(--text);
+    border: 1px solid rgba(0,229,255,0.3);
+    border-radius: 50%;
+    width: 46px; height: 46px;
+    font-size: 1.7rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+    line-height: 1;
+  }
+
+  .carousel-btn:hover {
+    background: var(--teal);
+    color: var(--dark);
+    border-color: var(--teal);
+    box-shadow: 0 0 18px rgba(0,229,255,0.55);
+  }
+
+  .carousel-prev { left: 16px; }
+  .carousel-next { right: 16px; }
+
+  .carousel-dots {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+  }
+
+  .carousel-dot {
+    width: 28px; height: 4px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.28);
+    cursor: pointer;
+    transition: background 0.3s, width 0.3s;
+    border: none;
+  }
+
+  .carousel-dot.active {
+    background: var(--teal);
+    box-shadow: 0 0 8px var(--teal);
+    width: 42px;
+  }
+
+  @media (max-width: 600px) {
+    .carousel-slide { aspect-ratio: 4 / 3; }
+    .carousel-slide img { object-fit: cover; }
+    .carousel-btn { width: 36px; height: 36px; font-size: 1.3rem; }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .contact-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+    .hero-title { font-size: clamp(2.8rem, 14vw, 5rem); }
+    .score-header { flex-direction: column; align-items: flex-start; }
+    .team-score { font-size: 1.6rem; }
+    .stats-strip { gap: 24px; }
+  }
+
+.overlay-page.modal-open {
+  overflow: hidden !important;
+}
+
+
+</style>
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "x6rrn0jrgk");
+</script>
+
+
+
+</head>
+<body>
+
+<nav style="position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 5%;background:rgba(10,14,26,0.88);backdrop-filter:blur(12px);border-bottom:1px solid #2a2a2a;">
+  <div id="scroll-progress-bar"></div>
+  <a href="#home" style="text-decoration:none;color:#F1F5F9;font-family:'Poppins',sans-serif;font-weight:700;font-size:17px;">Cognizia</a>
+  <button id="sidebar-toggle" onclick="openSidebar()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<div id="sidebar-drawer">
+  <button class="sidebar-close" onclick="closeSidebar()"><i class="fa fa-times"></i></button>
+
+  <a onclick="closeSidebar(); document.getElementById('home').scrollIntoView();" class="sidebar-nav-item" style="cursor:pointer;">
+    <span class="sidebar-icon home"><i class="fa-solid fa-house"></i></span>
+    Home
+  </a>
+  <a onclick="closeSidebar(); openOverlay('overlay-scoreboard');" class="sidebar-nav-item" style="cursor:pointer;">
+    <span class="sidebar-icon results"><i class="fa-solid fa-trophy"></i></span>
+    Point Status
+  </a>
+
+  <a onclick="closeSidebar(); closeOverlay('overlay-contact'); openOverlay('overlay-results');" class="sidebar-nav-item" style="cursor:pointer;">
+    <span class="sidebar-icon posters"><i class="fa-solid fa-medal"></i></span>
+    Results
+  </a>
+  <a onclick="closeSidebar(); openOverlay('overlay-contact');" class="sidebar-nav-item" style="cursor:pointer;">
+    <span class="sidebar-icon about"><i class="fa-solid fa-circle-info"></i></span>
+    About
+  </a>
+
+  <div class="sidebar-divider"></div>
+
+</div>
+<section id="home" class="hero">
+  <div class="hero-bg"></div>
+  
+  <div style="font-family: 'Times New Roman',Times, serif; position: relative; z-index: 1;">
+  <div class="hero-tag">✦ COGNIZIA ✦</div>
+ 
+  <!-- =========================================================
+       PASTE YOUR NEW IMAGE LINK BELOW (inside src="...")
+       ========================================================= -->
+  <div id="heroImageSlot" style="position:relative; z-index:1; margin-bottom:18px; margin-top:15px; text-align:center;">
+    <img 
+      id="heroCustomImg"
+      src=""
+      alt="Event Logo"
+      style="
+        width: 90%;
+        max-width: 800px;
+        height: auto;
+        display: none;
+        margin: 0 auto;
+        mix-blend-mode: screen;
+      "
+    >
+    <div id="heroImgPlaceholder" style="
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 90%;
+      max-width: 560px;
+      min-height: 130px;
+      margin: 0 auto;
+      padding: 24px;
+      border-radius: 18px;
+      border: 2px dashed rgba(0, 229, 255, 0.45);
+      background: rgba(139, 92, 246, 0.08);
+      backdrop-filter: blur(8px);
+      color: #F1F5F9;
+      font-family: 'Poppins', sans-serif;
+    ">
+      <i class="fa-regular fa-image" style="font-size:1.8rem; color: var(--teal);"></i>
+      <span style="font-size:0.95rem; font-weight:600; letter-spacing:0.03em;">Paste your new image link in <code style="color:var(--teal);">#heroCustomImg</code></span>
+      <span style="font-size:0.76rem; color:var(--muted);">Replace <code style="color:var(--lime);">src=""</code> in index.html with your image URL</span>
+    </div>
+  </div>
+ 
+  <div class="stats-strip">
+    <div class="stat"><div class="stat-num" data-target="2" data-suffix="">02</div><div class="stat-label">DAYS</div></div>
+    <div class="stat"><div class="stat-num" data-target="3" data-suffix="">03</div><div class="stat-label">TEAMS</div></div>
+    <div class="stat"><div class="stat-num" data-target="9" data-suffix="">09</div><div class="stat-label">VENUES</div></div>
+    <div class="stat"><div class="stat-num" data-target="92" data-suffix="">92</div><div class="stat-label">COMPETITIONS</div></div>
+    <div class="stat"><div class="stat-num" data-target="500" data-suffix="+">500+</div><div class="stat-label">PARTICIPANTS</div></div>
+      </div>
+ 
+<div class="nav-box-group">
+<a onclick="openOverlay('overlay-scoreboard')" class="nav-box-btn" style="cursor:pointer;">
+  <div class="nav-box-icon"><i class="fa-solid fa-trophy"></i></div>
+  <span class="nav-box-label">Point Status</span>
+</a>
+<a onclick="openOverlay('overlay-results')" class="nav-box-btn" style="cursor:pointer;">
+  <div class="nav-box-icon"><i class="fa-solid fa-medal"></i></div>
+  <span class="nav-box-label">Results</span>
+</a>
+
+<a onclick="openOverlay('overlay-poster')" class="nav-box-btn" style="cursor:pointer;">
+  <div class="nav-box-icon"><i class="fa-solid fa-file-image"></i></div>
+  <span class="nav-box-label">Gallery</span>
+</a>
+</div>
+ 
+</section>
+
+<footer>
+  <div>
+    <div class="footer-logo">Cognizia 2026</div>
+    <div style="color:var(--muted); font-size:0.85rem; margin-top:4px; line-height:1.6;">
+      December 05, 06 &bull; Vailathur, Athanikkal.
+    </div>
+  </div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a onclick="openOverlay('overlay-contact')" style="cursor:pointer;">About</a>
+  </div>
+  <div class="footer-copy">© 2026 Cognizia. All rights reserved.</div>
+</footer>
+
+
+<div class="overlay-page" id="overlay-scoreboard">
+
+
+  <div class="confetti-wrap" id="confetti"></div>
+  <div class="overlay-inner">
+    <div class="overlay-header">
+      <button class="overlay-back" onclick="closeOverlay('overlay-scoreboard')">
+        <i class="fa-solid fa-arrow-left"></i> Back
+      </button>
+      <div class="overlay-title-wrap">
+        <h2 class="overlay-title">Team Scoreboard</h2>
+        <p class="overlay-sub">Live standings of Teams in SSF Cognizia</p>
+      </div>
+      <div class="score-count" id="resultCount">After 0 Results</div>
+    </div>
+    <div class="team-cards" id="teamCards"></div>
+  </div>
+</div>
+
+<div class="overlay-page" id="overlay-results">
+  <div class="overlay-inner">
+    <div class="overlay-header">
+      <button class="overlay-back" onclick="closeOverlay('overlay-results')">
+        <i class="fa-solid fa-arrow-left"></i> Back
+      </button>
+      <div class="overlay-title-wrap">
+        <h2 class="overlay-title">Results</h2>
+        <p class="overlay-sub">Select a Category and Programme to view Result and Winners.</p>
+      </div>
+    </div>
+
+    <div class="result-finder">
+      <h3>Find Winners</h3>
+      <div class="finder-row">
+        <select class="finder-select" id="fpCatSelect" onchange="updateFpProgrammes()">
+          <option value="">Select Your Category</option>
+          <option value="SENIOR">SENIOR</option>
+          <option value="JUNIOR">JUNIOR</option>
+          <option value="SUB JUNIOR">SUB JUNIOR</option>
+          <option value="GENERAL">GENERAL</option>
+        </select>
+        <select class="finder-select" id="fpProgSelect" onchange="showFpParticipants()" disabled>
+          <option value="">Select Your Programme</option>
+        </select>
+      </div>
+    </div>
+    <div class="result-output" id="fpResultOutput">
+      <div class="result-placeholder">Select a Category and Programme to view Result and Winners.</div>
+    </div>
+  </div>
+</div>
+
+<div id="lightbox" onclick="closeLightbox()">
+  <button id="lightbox-back" onclick="closeLightbox()">
+    <i class="fa-solid fa-arrow-left"></i> Back
+  </button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<div class="overlay-page" id="overlay-poster">
+  <div class="overlay-inner">
+    <div class="overlay-header">
+      <button class="overlay-back" onclick="closeOverlay('overlay-poster')">
+        <i class="fa-solid fa-arrow-left"></i> Back
+      </button>
+      <div class="overlay-title-wrap">
+        <h2 class="overlay-title">Gallery</h2>
+        <p class="overlay-sub">Glimpses of Cognizia</p>
+      </div>
+    </div>
+    <div class="overlay-gallery-grid" id="posterGrid">
+      <div style="text-align:center; color:#666; padding:40px; grid-column:1/-1;">
+        Loading posters...
+      </div>
+    </div>
+  </div>
+</div>
+<div class="overlay-page" id="overlay-contact">
+  <div class="overlay-inner">
+    <div class="overlay-header">
+      <button class="overlay-back" onclick="closeOverlay('overlay-contact')">
+        <i class="fa-solid fa-arrow-left"></i> Back
+      </button>
+      <div class="overlay-title-wrap">
+        <h2 class="overlay-title">Contact</h2>
+        <p class="overlay-sub">Have questions about the event or results? Reach out to the organizing committee.</p>
+      </div>
+    </div>
+    <div class="contact-links" style="display:flex; flex-direction:column; gap:16px; margin-top:20px;">
+      <a href="mailto:contact@cognizia.com" class="contact-link">
+        <span class="contact-icon">✉</span>
+        <span>contact@cognizia.com</span>
+      </a>
+      <a href="tel:+91 90721 32112" class="contact-link">
+        <span class="contact-icon">📞</span>
+        <span>+91 90721 32112</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ E-POSTER MODAL ══════════ -->
+<div id="eposter-modal" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,0.88);backdrop-filter:blur(6px);overflow-y:auto;padding:20px;align-items:flex-start;justify-content:center;" onclick="event.stopPropagation()">
+  <div style="max-width:700px;margin:0 auto;width:100%;">
+    <button onclick="window.closeEPoster()" style="margin-bottom:16px;background:rgba(0,229,255,0.1);border:1px solid rgba(0,229,255,0.3);color:#00E5FF;font-family:'Poppins',sans-serif;font-size:0.85rem;font-weight:600;padding:8px 18px;border-radius:100px;cursor:pointer;display:flex;align-items:center;gap:8px;">
+      <i class="fa-solid fa-arrow-left"></i> Back
+    </button>
+    <p style="color:#888;font-size:0.78rem;font-family:'Poppins',sans-serif;margin-bottom:10px;letter-spacing:0.08em;">E-POSTER PREVIEW</p>
+    <canvas id="eposter-canvas" style="width:100%;border-radius:12px;box-shadow:0 8px 40px rgba(0,0,0,0.6);display:block;"></canvas>
+    <button onclick="window.downloadEPoster()" style="margin-top:16px;width:100%;background:rgba(0,229,255,0.12);border:1px solid rgba(0,229,255,0.35);color:#00E5FF;font-weight:700;font-family:'Poppins',sans-serif;font-size:1rem;padding:14px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;">
+      <i class="fa-solid fa-download"></i> DOWNLOAD POSTER
+    </button>
+  </div>
+</div>
+
+<script>
+// ══════════ E-POSTER GENERATOR ══════════
+
+let eposterDownloadName = 'eposter';
+
+// ════════════════════════════════════════════════════
+//  EASY EDIT ZONE — change numbers to adjust layout
+// ════════════════════════════════════════════════════
+const EP = {
+progNum: {
+    x: 0.3,
+    y: 0.2,
+    size: 0.18,
+    color: '#1a1a2e',
+    font: 'Arial',
+    rot: 0,
+  },
+
+
+  // ── Category label (e.g. "JUNIOR") ──
+  category: {
+    x: 0.30,          // left–right
+    y: 0.22,          // up–down
+    size: 0.038,      // font size
+    color: '#444444', // text colour
+    font: 'Arial',
+    letterSpacing: 0, // extra letter spacing in px (0 = normal)
+  },
+
+  // ── Programme name (e.g. "Literature Debate") ──
+  programme: {
+    x: 0.30,          // left–right
+    y: 0.28,          // up–down
+    size: 0.052,      // font size
+    color: '#1a1a2e',
+    font: 'Arial',
+  },
+
+  // ── Winners block ──
+  winners: {
+    nameX: 0.12,      // name left–right start position
+    sectorX: 0.12,    // sector/unit label left–right start position
+    firstY: 0.44,     // up–down position of 1st winner name
+    gap: 0.115,       // up–down gap between each winner
+    nameSize: 0.048,  // name font size
+    nameColor: '#1a1a2e',
+    nameFont: 'Arial',
+    sectorSize: 0.032, // sector/unit font size
+    sectorColor: '#666666',
+    sectorFont: 'Arial',
+    sectorOffsetY: 0.052, // how far below the name the sector text sits
+  },
+
+};
+// ════════════════════════════════════════════════════
+//  END EASY EDIT ZONE
+// ════════════════════════════════════════════════════
+
+window.openEPoster = function(category, programme) {
+  const safeProgKey = programme.replace(/[^a-zA-Z0-9]/g, '_');
+  const winners = window.winnersData[category] && window.winnersData[category][safeProgKey];
+  if (!winners || !winners.length) { alert('No winners data found.'); return; }
+
+  eposterDownloadName = programme;
+  const eModal = document.getElementById('eposter-modal');
+  document.body.appendChild(eModal);
+  eModal.style.display = 'flex';
+  eModal.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+
+  // Read template chosen for this specific result in Winners, plus its layout from Poster Layout
+  let chosenTpl = 'template_1';
+  try {
+    const wd = JSON.parse(localStorage.getItem('cognizia_winners') || '{}');
+    const entry = wd[category] && wd[category][safeProgKey];
+    if (entry && entry.template) chosenTpl = entry.template;
+  } catch (e) {}
+
+  let fs = {};
+  try {
+    const allSettings = JSON.parse(localStorage.getItem('cognizia_ep_settings') || '{}');
+    fs = allSettings[chosenTpl] || {};
+  } catch (e) {}
+
+  // Reset EP to defaults then apply saved settings
+  EP.category.x=0.30; EP.category.y=0.22; EP.category.size=0.038; EP.category.color='#444444'; EP.category.font='Arial'; EP.category.rot=0;
+  EP.programme.x=0.30; EP.programme.y=0.28; EP.programme.size=0.052; EP.programme.color='#1a1a2e'; EP.programme.font='Arial'; EP.programme.rot=0;
+  EP.winners.nameX=0.12; EP.winners.firstY=0.44; EP.winners.nameSize=0.048; EP.winners.gap=0.115; EP.winners.nameColor='#1a1a2e'; EP.winners.nameFont='Arial'; EP.winners.nameRot=0;
+  EP.winners.sectorX=0.12; EP.winners.sectorOffsetY=0.052; EP.winners.sectorSize=0.032; EP.winners.sectorColor='#666666'; EP.winners.sectorFont='Arial'; EP.winners.sectorRot=0;
+
+  if (fs.category_x != null) EP.category.x = parseFloat(fs.category_x);
+  if (fs.category_y != null) EP.category.y = parseFloat(fs.category_y);
+  if (fs.category_size != null) EP.category.size = parseFloat(fs.category_size);
+  if (fs.category_color != null) EP.category.color = fs.category_color;
+  if (fs.category_font != null) EP.category.font = fs.category_font;
+  if (fs.category_rot != null) EP.category.rot = parseFloat(fs.category_rot);
+  if (fs.programme_x != null) EP.programme.x = parseFloat(fs.programme_x);
+  if (fs.programme_y != null) EP.programme.y = parseFloat(fs.programme_y);
+  if (fs.programme_size != null) EP.programme.size = parseFloat(fs.programme_size);
+  if (fs.programme_color != null) EP.programme.color = fs.programme_color;
+  if (fs.programme_font != null) EP.programme.font = fs.programme_font;
+  if (fs.programme_rot != null) EP.programme.rot = parseFloat(fs.programme_rot);
+  if (fs.winners_nameX != null) EP.winners.nameX = parseFloat(fs.winners_nameX);
+  if (fs.winners_firstY != null) EP.winners.firstY = parseFloat(fs.winners_firstY);
+  if (fs.winners_nameSize != null) EP.winners.nameSize = parseFloat(fs.winners_nameSize);
+  if (fs.winners_gap != null) EP.winners.gap = parseFloat(fs.winners_gap);
+  if (fs.winners_nameColor != null) EP.winners.nameColor = fs.winners_nameColor;
+  if (fs.winners_name_font != null) EP.winners.nameFont = fs.winners_name_font;
+  if (fs.winners_nameRot != null) EP.winners.nameRot = parseFloat(fs.winners_nameRot);
+  if (fs.winners_sectorX != null) EP.winners.sectorX = parseFloat(fs.winners_sectorX);
+  if (fs.winners_sectorOffsetY != null) EP.winners.sectorOffsetY = parseFloat(fs.winners_sectorOffsetY);
+  if (fs.winners_sectorSize != null) EP.winners.sectorSize = parseFloat(fs.winners_sectorSize);
+  if (fs.winners_sectorColor != null) EP.winners.sectorColor = fs.winners_sectorColor;
+  if (fs.winners_sector_font != null) EP.winners.sectorFont = fs.winners_sector_font;
+  if (fs.winners_sectorRot != null) EP.winners.sectorRot = parseFloat(fs.winners_sectorRot);
+
+  // Resolve template URL from the selected template slot
+  let templateURL = (fs.template_url || '').trim();
+  if (!templateURL) {
+    try {
+      const templates = JSON.parse(localStorage.getItem('cognizia_templates') || '{}');
+      templateURL = (templates[chosenTpl] || '').trim();
+    } catch (e) {}
+  }
+
+  function renderPosterCanvas(bgImg) {
+    const canvas = document.getElementById('eposter-canvas');
+    const W = bgImg ? bgImg.naturalWidth : 1080;
+    const H = bgImg ? bgImg.naturalHeight : 1080;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    if (bgImg) {
+      ctx.drawImage(bgImg, 0, 0, W, H);
+    } else {
+      // Clean fallback blue canvas when no template URL has been pasted yet
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, '#0A0E1A');
+      grad.addColorStop(0.5, '#1a1a2e');
+      grad.addColorStop(1, '#00E5FF');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    function drawRot(text, x, y, rotDeg) {
+      const rad = ((rotDeg || 0) * Math.PI) / 180;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rad);
+      ctx.fillText(text, 0, 0);
+      ctx.restore();
+    }
+
+    ctx.font = `${Math.round(W * EP.category.size)}px '${EP.category.font}', sans-serif`;
+    ctx.fillStyle = bgImg ? EP.category.color : '#888';
+    ctx.textAlign = 'left';
+    drawRot(category.toUpperCase(), W * EP.category.x, H * EP.category.y, EP.category.rot);
+
+    ctx.font = `bold ${Math.round(W * EP.programme.size)}px '${EP.programme.font}', sans-serif`;
+    ctx.fillStyle = bgImg ? EP.programme.color : '#FFFFFF';
+    ctx.textAlign = 'left';
+    drawRot(programme, W * EP.programme.x, H * EP.programme.y, EP.programme.rot);
+
+    winners.forEach((w, i) => {
+      const y = H * EP.winners.firstY + (H * EP.winners.gap * i);
+      ctx.font = `bold ${Math.round(W * EP.winners.nameSize)}px '${EP.winners.nameFont}', sans-serif`;
+      ctx.fillStyle = bgImg ? EP.winners.nameColor : '#FFFFFF';
+      ctx.textAlign = 'left';
+      drawRot(w.name, W * EP.winners.nameX, y, EP.winners.nameRot);
+      ctx.font = `${Math.round(W * EP.winners.sectorSize)}px '${EP.winners.sectorFont}', sans-serif`;
+      ctx.fillStyle = bgImg ? EP.winners.sectorColor : '#00E5FF';
+      drawRot(w.sector, W * EP.winners.sectorX, y + H * EP.winners.sectorOffsetY, EP.winners.sectorRot);
+    });
+  }
+
+  if (templateURL) {
+    img.onload = function() { renderPosterCanvas(img); };
+    img.onerror = function() { renderPosterCanvas(null); };
+    img.src = templateURL + (templateURL.includes('?') ? '&' : '?') + 't=' + Date.now();
+  } else {
+    renderPosterCanvas(null);
+  }
+};
+window.closeEPoster = function() {
+  document.getElementById('eposter-modal').style.display = 'none';
+  if (!document.querySelector('.overlay-page.active')) {
+    document.body.style.overflow = '';
+  }
+};
+window.downloadEPoster = function() {
+  const canvas = document.getElementById('eposter-canvas');
+  canvas.toBlob(function(blob) {
+    const url  = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href  = url;
+    link.download = eposterDownloadName.replace(/\s+/g,'_') + '_eposter.png';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }, 'image/png');
+};
+</script>
+
+<div class="confetti-wrap" id="confetti"></div>
+
+<script>
+// ── NAV ──
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+const programmes = {
+  AYYAYA: ["LOWER PRIMARY", 'Thahfeez A', 'Calligraphy'],
+};
+
+// ── SCROLL PROGRESS BAR ──
+(function() {
+  const bar = document.getElementById('scroll-progress-bar');
+  window.addEventListener('scroll', function() {
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  if (docHeight <= 0) {
+    bar.style.width = '0%';
+    return;
+  }
+  const pct = (scrollTop / docHeight) * 100;
+  bar.style.width = Math.min(pct, 100) + '%';
+}, { passive: true });
+})();
+
+// ── PARTICIPANT DATA ──
+const participantData = {
+  "Team Samarkand": {
+    "SENIOR": [
+      "No Data"
+    ],
+    "JUNIOR": [
+      "No Data"
+    ],
+    "SUB JUNIOR": [
+      "No Data"
+    ],
+    "GENERAL": [
+      "No Data"
+    ]
+  },
+  "Team Damascus": {
+    "SENIOR": [
+      "No Data"
+    ],
+    "JUNIOR": [
+      "No Data"
+    ],
+    "SUB JUNIOR": [
+      "No Data"
+    ],
+    "GENERAL": [
+      "No Data"
+    ]
+  },
+  "Team Cordova": {
+    "SENIOR": [
+      "No Data"
+    ],
+    "JUNIOR": [
+      "No Data"
+    ],
+    "SUB JUNIOR": [
+      "No Data"
+    ],
+    "GENERAL": [
+      "No Data"
+    ]
+  }
+};
+
+function updateProgrammes() {
+  const unit = document.getElementById('catSelect').value;
+  const progSel = document.getElementById('progSelect');
+  progSel.innerHTML = '<option value="">Select Your Category</option>';
+  document.getElementById('resultOutput').innerHTML = '<div class="result-placeholder">Select a Unit and Category to Find Participant</div>';
+  if (unit) {
+    ['SENIOR', 'JUNIOR', 'SUB JUNIOR', 'GENERAL'].forEach(cat => {
+      const opt = document.createElement('option');
+      opt.value = cat; opt.textContent = cat;
+      progSel.appendChild(opt);
+    });
+    progSel.disabled = false;
+  } else {
+    progSel.disabled = true;
+  }
+}
+
+function showParticipants() {
+  const unit = document.getElementById('catSelect').value;
+  const cat  = document.getElementById('progSelect').value;
+  const output = document.getElementById('resultOutput');
+  if (!unit || !cat) {
+    output.innerHTML = '<div class="result-placeholder">Select a Unit and Category to Find Participant</div>';
+    return;
+  }
+  const names = participantData[unit] && participantData[unit][cat];
+  if (!names) {
+    output.innerHTML = '<div class="result-placeholder">No participants available yet</div>';
+    return;
+  }
+
+  // Shorten long category labels for the badge
+  const catShort = cat.replace('HIGHER SECONDARY', 'H. SECONDARY')
+                      .replace('LOWER PRIMARY', 'L. PRIMARY')
+                      .replace('UPPER PRIMARY', 'U. PRIMARY')
+                      .replace('HIGH SCHOOL', 'HIGH SCHOOL');
+
+  output.innerHTML = `
+    <div style="margin-bottom:20px">
+      <div class="section-tag">// ${unit}</div>
+      <h3 style="font-family:'poppins',sans-serif;font-weight:700;font-size:1.3rem;margin-bottom:4px">${cat}</h3>
+      <p style="color:var(--muted);font-size:0.85rem">${names.length} Participant${names.length !== 1 ? 's' : ''}</p>
+    </div>
+    <div class="result-cards">
+      ${names.map((name, i) => `
+        <div class="result-card" style="animation-delay:${i * 0.07}s">
+          <div class="ticket-stub">
+            <div class="ticket-num">${String(i + 1).padStart(2, '0')}</div>
+          </div>
+          <div class="ticket-body">
+            <div class="result-info">
+              <div class="result-name">${name}</div>
+              <div class="result-unit-label">${unit}</div>
+            </div>
+            <div class="ticket-cat-badge">${catShort}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+// ── PROGRAMME DATA (fill in after creation) ──
+const programmeData = {
+  "SENIOR": {
+    "READING MALAYALAM": [],
+    "READING ENGLISH": [],
+    "READING ARABIC": [],
+    "READING ARABI MALAYALAM": [],
+    "READING HINDI": [],
+    "READING URDU": [],
+    "DICTATION ENGLISH": [],
+    "DICTATION MALAYALAM": [],
+    "DICTATION ARABIC": [],
+    "DICTATION ARABI MALAYALAM": [],
+    "DICTATION HINDI": [],
+    "DICTATION URDU": [],
+    "FIQH TEST": [],
+    "NEHV TEST": [],
+    "TRANSLATION ENGLISH TO MALAYALAM": [],
+    "QUIZ (ISLAMIC)": [],
+    "QUIZ (GENERAL)": [],
+    "ESSAY ARABIC": [],
+    "ESSAY MALAYALAM": [],
+    "TRANSLATION MALAYALAM TO ENGLISH": [],
+    "TRANSLATION MALAYALAM TO ARABIC": [],
+    "HADHAD TEST": [],
+    "MOULID RECITATION (1)": [],
+    "MOULID RECITATION (2)": [],
+    "QIRA'TH": [],
+    "QUIZ (INDEPENDENCE DAY)": [],
+    "CAPTION WRITING": [],
+    "HADHEES MUSABAKA": []
+  },
+  "JUNIOR": {
+    "READING MALAYALAM": [],
+    "READING ENGLISH": [],
+    "READING ARABIC": [],
+    "READING ARABI MALAYALAM": [],
+    "READING HINDI": [],
+    "READING URDU": [],
+    "DICTATION ENGLISH": [],
+    "DICTATION MALAYALAM": [],
+    "DICTATION ARABIC": [],
+    "DICTATION ARABI MALAYALAM": [],
+    "DICTATION HINDI": [],
+    "DICTATION URDU": [],
+    "FIQH TEST": [],
+    "NEHV TEST": [],
+    "MULAFAZA": [],
+    "QUIZ (ISLAMIC)": [],
+    "QUIZ (GENERAL)": [],
+    "ESSAY ENGLISH": [],
+    "ESSAY MALAYALAM": [],
+    "STORY WRITING": [],
+    "POEM WRITING": [],
+    "HADHAD TEST": [],
+    "MOULID RECITATION (SHARAFUL ANAM)": [],
+    "MOULID RECITATION (MANQOOS)": [],
+    "QIRA'TH": [],
+    "QUIZ (INDEPENDENCE DAY)": [],
+    "MADH SONG": [],
+    "MALAYALAM SPEECH": [],
+    "HADHEES MUSABAKA": []
+  },
+  "SUB JUNIOR": {
+    "READING MALAYALAM": [],
+    "READING ENGLISH": [],
+    "READING ARABIC": [],
+    "READING ARABI MALAYALAM": [],
+    "READING HINDI": [],
+    "READING URDU": [],
+    "DICTATION ENGLISH": [],
+    "DICTATION MALAYALAM": [],
+    "DICTATION ARABIC": [],
+    "DICTATION ARABI MALAYALAM": [],
+    "DICTATION HINDI": [],
+    "DICTATION URDU": [],
+    "FIQH TEST": [],
+    "NEHV TEST": [],
+    "BAITH MUSHARA": [],
+    "QUIZ (ISLAMIC)": [],
+    "QUIZ (GENERAL)": [],
+    "HIFZUL QUR'AN": [],
+    "ESSAY MALAYALAM": [],
+    "STORY WRITING": [],
+    "POEM WRITING": [],
+    "HADHAD TEST": [],
+    "MOULID RECITATION (SHARAFUL ANAM)": [],
+    "MOULID RECITATION (MANQOOS)": [],
+    "QIRA'TH": [],
+    "QUIZ (INDEPENDENCE DAY)": [],
+    "HIFZUL ADHKAR": [],
+    "MADH SONG": [],
+    "SPEECH MALAYALAM": []
+  },
+  "GENERAL": {
+    "GENERAL MAALA": [],
+    "GENERAL MOULID": [],
+    "GENERAL BURDHA": [],
+    "GENERAL GROUP SONG": [],
+    "GENERAL MAPPILA SONG": [],
+    "GENERAL ARABIC SONG": []
+  }
+};
+
+function updateFpProgrammes() {
+  const cat = document.getElementById('fpCatSelect').value;
+  const progSel = document.getElementById('fpProgSelect');
+  progSel.innerHTML = '<option value="">Select Your Programme</option>';
+  document.getElementById('fpResultOutput').innerHTML = '<div class="result-placeholder">Select a Category and Programme to Find Participant</div>';
+  if (cat && programmeData[cat]) {
+    const progs = Object.keys(programmeData[cat]);
+    if (progs.length) {
+      progs.forEach(prog => {
+        const opt = document.createElement('option');
+        opt.value = prog; opt.textContent = prog;
+        progSel.appendChild(opt);
+      });
+      progSel.disabled = false;
+    } else {
+      progSel.disabled = true;
+    }
+  } else {
+    progSel.disabled = true;
+  }
+}
+
+// ── WINNERS DATA ──
+// Populated from Firebase at runtime
+window.winnersData = {};
+
+function showFpParticipants() {
+  const cat = document.getElementById('fpCatSelect').value;
+  const prog = document.getElementById('fpProgSelect').value;
+  const output = document.getElementById('fpResultOutput');
+  if (!cat || !prog) {
+    output.innerHTML = '<div class="result-placeholder">Select a Category and Programme to view Result and Winners.</div>';
+    return;
+  }
+
+  const safeProgKey = prog.replace(/[^a-zA-Z0-9]/g, '_');
+  const winners = window.winnersData[cat] && window.winnersData[cat][safeProgKey];
+  if (!winners || !winners.length) {
+    output.innerHTML = '<div class="result-placeholder">Results not announced yet</div>';
+    return;
+  }
+
+  const medals = [
+    { emoji:'🥇', label:'1ST PLACE', color:'var(--gold)',   bg:'rgba(255,215,0,0.1)',   border:'rgba(255,215,0,0.35)',   pos:'1ST' },
+    { emoji:'🥈', label:'2ND PLACE', color:'var(--silver)', bg:'rgba(192,192,192,0.1)', border:'rgba(192,192,192,0.35)', pos:'2ND' },
+    { emoji:'🥉', label:'3RD PLACE', color:'var(--bronze)', bg:'rgba(205,127,50,0.1)',  border:'rgba(205,127,50,0.35)',  pos:'3RD' },
+  ];
+
+  const cardsHtml = winners.map((w, i) => `
+    <div style="background:${medals[i].bg};border:2px solid ${medals[i].border};
+      border-radius:16px;padding:22px 20px;display:flex;flex-direction:column;
+      align-items:center;gap:8px;min-width:180px;flex:1;
+      animation:fadeInUp 0.4s ease both;animation-delay:${i*0.12}s;">
+      <div style="font-size:2.6rem">${medals[i].emoji}</div>
+      <div style="font-size:0.72rem;font-weight:700;letter-spacing:2px;color:${medals[i].color};text-transform:uppercase">${medals[i].label}</div>
+      <div style="font-size:1.1rem;font-weight:700;color:#fff;text-align:center;font-family:'Poppins',sans-serif">${w.name}</div>
+      <div style="font-size:0.8rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase">${w.sector}</div>
+      
+    </div>
+  `).join('');
+
+  // ── Programme number (index in full programme list) ──
+  
+    
+
+  output.innerHTML = `
+    <div style="margin-bottom:24px">
+      <div class="section-tag">// ${cat}</div>
+      <h3 style="font-family:'Poppins',sans-serif;font-weight:700;font-size:1.4rem;margin:6px 0 4px">${prog}</h3>
+      <p style="color:var(--muted);font-size:0.85rem">Results Announced</p>
+    </div>
+    
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:24px">${cardsHtml}</div>
+    <button onclick="openEPoster('${cat.replace(/'/g,"\\'")}','${prog.replace(/'/g,"\\'")}')"
+      style="width:100%;background:rgba(0,229,255,0.1);border:1px solid rgba(0,229,255,0.35);
+      color:#00E5FF;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.95rem;
+      padding:14px;border-radius:12px;cursor:pointer;display:flex;align-items:center;
+      justify-content:center;gap:10px;margin-bottom:32px;">
+      DOWNLOAD POSTER
+    </button>
+  `;
+}
+
+// ── CONFETTI ──
+function launchConfetti() {
+  const wrap = document.getElementById('confetti');
+  wrap.style.display = 'block';
+  const colors = ['#00E5FF','#8B5CF6','#f0b429','#ff4d4d','#4d9fff','#fff'];
+  for (let i = 0; i < 300; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.top = '-10px';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.width = (Math.random() * 8 + 4) + 'px';
+    el.style.height = (Math.random() * 8 + 4) + 'px';
+    el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    el.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    el.style.animationDelay = (Math.random() * 2) + 's';
+    wrap.appendChild(el);
+  }
+  setTimeout(() => { wrap.style.display = 'none'; wrap.innerHTML = ''; }, 5000);
+}
+
+// ── HERO STAT COUNTERS ──
+function animateStatCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const duration = 1800;
+  let start = null;
+  function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+  function step(timestamp) {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const value = Math.floor(easeOutCubic(progress) * target);
+    const display = target < 10 ? String(value).padStart(2, '0') : value;
+    el.textContent = display + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+const statsObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      document.querySelectorAll('.stat-num[data-target]').forEach(animateStatCounter);
+      statsObserver.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+statsObserver.observe(document.querySelector('.stats-strip'));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch(e) {}
+    const d = { votes: {}, voted: null };
+    TEAMS.forEach(t => { d.votes[t.name] = Math.floor(Math.random() * 18) + 2; });
+    return d;
+  }
+
+  function saveData(d) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); } catch(e) {}
+  }
+
+  function totalVotes(votes) {
+    return Object.values(votes).reduce((a, b) => a + b, 0);
+  }
+
+// ── CAROUSEL ──
+(function() {
+  var current = 0;
+  var total = 10;
+  var track = document.getElementById('carouselTrack');
+var dotsWrap = document.getElementById('carouselDots');
+if (!track || !dotsWrap) return;
+
+  for (var i = 0; i < total; i++) {
+    var d = document.createElement('button');
+    d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Slide ' + (i + 1));
+    (function(idx) { d.onclick = function() { goTo(idx); resetTimer(); }; })(i);
+    dotsWrap.appendChild(d);
+  }
+
+  function goTo(n) {
+    current = (n + total) % total;
+    track.style.transform = 'translateX(-' + (current * 100) + '%)';
+    document.querySelectorAll('.carousel-dot').forEach(function(dot, idx) {
+      dot.classList.toggle('active', idx === current);
+    });
+  }
+
+  function resetTimer() {
+    clearInterval(autoTimer);
+    autoTimer = setInterval(function() { goTo(current + 1); }, 4000);
+  }
+
+  window.moveCarousel = function(dir) { goTo(current + dir); resetTimer(); };
+    resetTimer();
+ })();
+  </script>
+
+<script>
+// ── LOCAL STORAGE DATA LAYER (No Firebase required for testing) ──
+(function() {
+  const teams = [
+    { key: 'team_samarkand', name: 'Team Samarkand', score: 0 },
+    { key: 'team_damascus', name: 'Team Damascus', score: 0 },
+    { key: 'team_cordova', name: 'Team Cordova', score: 0 },
+  ];
+
+  // Seed sample test data once if empty so you can test immediately
+  if (!localStorage.getItem('cognizia_v2_seeded')) {
+    localStorage.setItem('cognizia_scoreboard', JSON.stringify({
+      team_samarkand: { score: 120, name: 'Team Samarkand' },
+      team_damascus: { score: 135, name: 'Team Damascus' },
+      team_cordova: { score: 110, name: 'Team Cordova' },
+      _meta: { rcText: 'After 3 Results' }
+    }));
+    localStorage.setItem('cognizia_winners', JSON.stringify({
+      'SENIOR': {
+        'READING_MALAYALAM': {
+          p1: { name: 'Ameen', sector: 'Team Damascus' },
+          p2: { name: 'Rihan', sector: 'Team Samarkand' },
+          p3: { name: 'Salman', sector: 'Team Cordova' }
+        }
+      }
+    }));
+    localStorage.setItem('cognizia_v2_seeded', '1');
+  }
+
+  let latestDataMap = null;
+  let isVisible = false;
+  let hasAnimated = false;
+
+  function extractScore(td) {
+    if (!td) return 0;
+    if (typeof td === 'object') return Number(td.score || td.value || td.points || Object.values(td)[0]) || 0;
+    return Number(td) || 0;
+  }
+
+  function renderScoreboard() {
+    const container = document.getElementById('teamCards');
+    if (!container) return;
+    if (latestDataMap) {
+      teams.forEach(t => t.score = extractScore(latestDataMap[t.key]));
+    }
+    const sortedTeams = [...teams].sort((a, b) => b.score - a.score);
+    const maxScore = sortedTeams[0].score > 0 ? sortedTeams[0].score : 1;
+
+    let html = '';
+    sortedTeams.forEach((team, index) => {
+      const pos = index + 1;
+      const pct = Math.round((team.score / maxScore) * 100);
+      let rankClass = '', rankIcon = '🏅', borderColor = 'rgba(0,229,255,0.18)', nameColor = '#F1F5F9', barBg = 'var(--teal)';
+      if (pos === 1) { rankClass = 'rank-1'; rankIcon = '🏆'; borderColor = 'rgba(255,215,0,0.35)'; nameColor = 'var(--gold)'; barBg = 'var(--gold)'; }
+      else if (pos === 2) { rankClass = 'rank-2'; rankIcon = '🥈'; borderColor = 'rgba(192,192,192,0.35)'; nameColor = 'var(--silver)'; barBg = 'var(--silver)'; }
+      else if (pos === 3) { rankClass = 'rank-3'; rankIcon = '🥉'; borderColor = 'rgba(205,127,50,0.35)'; nameColor = 'var(--bronze)'; barBg = 'var(--bronze)'; }
+
+      const currentWidth = hasAnimated ? `${pct}%` : '0%';
+      const currentScore = hasAnimated ? team.score : 0;
+
+      html += `
+        <div class="team-card ${rankClass}" style="border-color:${borderColor}">
+          <div class="rank-icon">${rankIcon}</div>
+          <div class="team-info">
+            <div class="team-name-row">
+              <div class="team-name" style="color:${nameColor}">${team.name}</div>
+              <div class="team-score" data-target="${team.score}">${currentScore}</div>
+            </div>
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:${currentWidth}; background:${barBg}" data-width="${pct}%"></div>
+            </div>
+            <div class="team-pos-label">Position ${pos}</div>
+          </div>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+    if (isVisible && !hasAnimated && latestDataMap) triggerAnimations();
+  }
+
+  function triggerAnimations() {
+    hasAnimated = true;
+    setTimeout(() => {
+      document.querySelectorAll('.score-bar[data-width]').forEach(bar => {
+        bar.style.width = bar.getAttribute('data-width');
+      });
+    }, 100);
+    document.querySelectorAll('.team-score[data-target]').forEach(el => {
+      let target = parseInt(el.getAttribute('data-target')) || 0;
+      let duration = 1800, start = null;
+      function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+      function step(timestamp) {
+        if (!start) start = timestamp;
+        let progress = Math.min((timestamp - start) / duration, 1);
+        el.textContent = Math.floor(easeOutCubic(progress) * target);
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  function loadLocalData() {
+    try {
+      latestDataMap = JSON.parse(localStorage.getItem('cognizia_scoreboard') || '{}');
+    } catch (e) { latestDataMap = {}; }
+    const meta = (latestDataMap && latestDataMap['_meta']) || {};
+    const rcEl = document.getElementById('resultCount');
+    if (rcEl) rcEl.textContent = meta.rcText || 'After 0 Results';
+    renderScoreboard();
+
+    // Posters
+    let urls = [];
+    try { urls = JSON.parse(localStorage.getItem('cognizia_posters') || '[]') || []; } catch(e) {}
+    const grid = document.getElementById('posterGrid');
+    if (grid) {
+      if (!urls.length) {
+        grid.innerHTML = '<div style="text-align:center;color:var(--muted);padding:40px;grid-column:1/-1;">No posters yet. Add poster links in Admin.</div>';
+      } else {
+        grid.innerHTML = urls.map((url, i) => `
+          <div class="poster-card">
+            <img src="${url}" alt="Poster ${i+1}" onclick="openLightbox(this.src)">
+            <div class="poster-actions">
+              <button onclick="downloadImage('${url}','cognizia-poster-${i+1}.jpg')" class="poster-btn download-btn">
+                <i class="fa-solid fa-download"></i> Save
+              </button>
+              <button onclick="shareImage('${url}','cognizia-poster-${i+1}.jpg')" class="poster-btn whatsapp-btn">
+                <i class="fa-brands fa-whatsapp"></i> Share
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Winners
+    let wd = {};
+    try { wd = JSON.parse(localStorage.getItem('cognizia_winners') || '{}'); } catch(e) {}
+    window.winnersData = {};
+    Object.keys(wd).forEach(cat => {
+      window.winnersData[cat] = {};
+      Object.keys(wd[cat]).forEach(progKey => {
+        const entry = wd[cat][progKey];
+        const arr = [];
+        [1, 2, 3].forEach(n => {
+          const p = entry['p' + n] || {};
+          if (p.name) arr.push({ name: p.name, sector: p.sector || '' });
+        });
+        if (arr.length) window.winnersData[cat][progKey] = arr;
+      });
+    });
+  }
+
+  loadLocalData();
+  window.addEventListener('storage', loadLocalData);
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        isVisible = true;
+        if (latestDataMap && !hasAnimated) triggerAnimations();
+        observer.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const scoreboardSection = document.getElementById('overlay-scoreboard');
+  if (scoreboardSection) observer.observe(scoreboardSection);
+})();
+</script>
+<script>
+  function openSidebar() {
+    document.getElementById('sidebar-drawer').classList.add('open');
+    document.getElementById('sidebar-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar-drawer').classList.remove('open');
+    document.getElementById('sidebar-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  
+  
+  // ═══════════ OVERLAY FUNCTIONS ═══════════
+function openOverlay(id) {
+  document.getElementById(id).classList.add('active');
+  document.body.style.overflow = 'hidden';
+  window.scrollTo(0,0);
+  if (id === 'overlay-scoreboard') {
+    triggerConfetti();
+  }
+}
+
+  function closeOverlay(id) {
+  document.getElementById(id).classList.remove('active');
+  document.body.style.overflow = '';
+  if (id === 'overlay-results') {
+    document.getElementById('fpCatSelect').selectedIndex = 0;
+    const prog = document.getElementById('fpProgSelect');
+    prog.innerHTML = '<option value="">Select Your Programme</option>';
+    prog.disabled = true;
+    document.getElementById('fpResultOutput').innerHTML = '<div class="result-placeholder">Select a Category and Programme to view Result and Winners.</div>';
+  }
+}
+
+// Close overlay on back button (browser)
+window.addEventListener('popstate', function() {
+  document.querySelectorAll('.overlay-page.active').forEach(function(el) {
+    el.classList.remove('active');
+    document.body.style.overflow = '';
+  });
+});
+
+function triggerConfetti() {
+  const colors = ['#00E5FF','#8B5CF6','#FFD700','#FF00AE','#4d9fff','#ff6b6b','#ffffff','#a855f7'];
+  const shapes = ['2px', '50%', '0'];
+  
+  function burst(count, delay) {
+    setTimeout(() => {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        const size = Math.random() * 12 + 6;
+        el.style.cssText = `
+          position: fixed;
+          top: -20px;
+          left: ${Math.random() * 100}vw;
+          width: ${size}px;
+          height: ${size}px;
+          border-radius: ${shapes[Math.floor(Math.random()*shapes.length)]};
+          background: ${colors[Math.floor(Math.random()*colors.length)]};
+          z-index: 999999;
+          pointer-events: none;
+          opacity: 1;
+          animation: confettiFall ${Math.random() * 2 + 1.5}s ${Math.random() * 1}s linear forwards;
+        `;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 5000);
+      }
+    }, delay);
+  }
+
+  // 3 waves of confetti!
+  burst(20, 0);
+  burst(30, 200);
+  burst(40, 500);
+  burst(70, 800);
+  burst(90, 1200);
+  
+}
+
+function openLightbox(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.body.style.position = 'fixed';
+  document.body.style.width = '100%';
+  const inner = document.querySelector('#overlay-poster .overlay-inner');
+  if (inner) inner.style.filter = 'blur(6px)';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.getElementById('lightbox-img').src = '';
+  document.body.style.overflow = '';
+  document.body.style.position = '';
+  document.body.style.width = '';
+  const inner = document.querySelector('#overlay-poster .overlay-inner');
+  if (inner) inner.style.filter = 'none';
+}
+
+async function downloadImage(url, filename) {
+  try {
+    const response = await fetch(url);
+    const blob = await response.blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename || 'cognizia-poster.jpg';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+  } catch(e) {
+    window.open(url, '_blank');
+  }
+}
+
+async function shareImage(url, filename) {
+  try {
+    const response = await fetch(url);
+    const blob = await response.blob();
+    const file = new File([blob], filename || 'cognizia-poster.jpg', { type: 'image/jpeg' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: 'Fest\'26 Poster' });
+    } else {
+      await navigator.share({ url: url, title: 'Fest\'26 Poster' });
+    }
+  } catch(e) {
+    window.open('https://wa.me/?text=' + encodeURIComponent(url), '_blank');
+  }
+}
+
+
+
+</script>
+
+<script>
+// ── AUTO-SHOW HERO IMAGE WHEN LINK IS PASTED ──
+(function() {
+  const img = document.getElementById('heroCustomImg');
+  const ph = document.getElementById('heroImgPlaceholder');
+  if (img && ph) {
+    const src = (img.getAttribute('src') || '').trim();
+    if (src.length > 0) {
+      img.style.display = 'block';
+      ph.style.display = 'none';
+      img.onerror = function() {
+        img.style.display = 'none';
+        ph.style.display = 'flex';
+      };
+    }
+  }
+})();
+
+</script>
+</body>
+</html>
