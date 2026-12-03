@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Cognizia</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Montserrat:wght@400;700&family=Playfair+Display:wght@400;700&family=Roboto:wght@400;700&family=Lato:wght@400;700&family=Poppins:wght@400;500;600;700&family=Abril+Fatface&family=Raleway:wght@400;700&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #F3F6FB;
+  --surface: #FFFFFF;
+  --surface-soft: #F8FAFC;
+  --border: #E2E8F0;
+  --blue: #2563EB;
+  --blue-soft: #EFF6FF;
+  --blue-border: #BFDBFE;
+  --text: #0F172A;
+  --muted: #64748B;
+  --danger: #EF4444;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FECACA;
+  --shadow: 0 4px 20px rgba(15, 23, 42, 0.045);
+}
+
+html, body { min-height: 100%; }
+body {
+  background: radial-gradient(circle at top right, #EEF2FF 0%, #F3F6FB 45%, #F8FAFC 100%);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── LOGIN SCREEN ── */
+#loginScreen {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 24px;
+}
+.login-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 40px 36px;
+  width: 100%; max-width: 420px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+}
+.login-logo {
+  font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em;
+  color: var(--blue); text-transform: uppercase; margin-bottom: 6px;
+}
+.login-title {
+  font-size: 1.65rem; font-weight: 800; color: var(--text);
+  margin-bottom: 24px; letter-spacing: -0.02em;
+}
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block; font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px;
+}
+.form-group input {
+  width: 100%; background: var(--surface-soft); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--text); font-family: inherit;
+  font-size: 0.95rem; padding: 11px 14px; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-group input:focus {
+  outline: none; border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+.login-btn {
+  width: 100%; background: var(--blue); color: #fff; border: none; border-radius: 10px;
+  font-family: inherit; font-size: 0.95rem; font-weight: 700; padding: 12px;
+  cursor: pointer; transition: background 0.2s, transform 0.15s;
+}
+.login-btn:hover { background: #1D4ED8; transform: translateY(-1px); }
+.autofill-btn {
+  background: var(--blue-soft); border: 1px solid var(--blue-border);
+  color: var(--blue); border-radius: 10px; font-family: inherit;
+  font-size: 0.85rem; font-weight: 700; padding: 12px 16px;
+  cursor: pointer; white-space: nowrap; transition: all 0.2s;
+}
+.autofill-btn:hover { background: #DBEAFE; }
+#loginErr { margin-top: 12px; font-size: 0.85rem; color: var(--danger); text-align: center; }
+
+/* ── DASHBOARD SHELL ── */
+#dashboard { display: none; padding: 18px 24px 36px; max-width: 1360px; margin: 0 auto; }
+
+/* Floating Top Header Pill */
+.top-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 10px 18px 10px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.top-bar-left {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 800; font-size: 1.05rem; color: var(--text);
+}
+.top-bar-badge-dot {
+  width: 10px; height: 10px; border-radius: 50%; background: var(--blue);
+  box-shadow: 0 0 0 4px var(--blue-soft);
+}
+.top-bar-right { display: flex; align-items: center; gap: 10px; }
+.admin-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--blue-soft); border: 1.5px solid var(--blue);
+  color: var(--blue); border-radius: 9999px;
+  padding: 6px 16px; font-size: 0.84rem; font-weight: 700;
+}
+
+/* 2-Column Workspace */
+.workspace-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Sidebar Card */
+.sidebar-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px 16px 18px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 20px;
+}
+.sidebar-brand {
+  font-size: 1.05rem; font-weight: 800; padding: 0 10px 16px;
+  color: var(--text);
+}
+.sidebar-brand span { color: var(--blue); }
+.sidebar-section-label {
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted);
+  padding: 0 10px 10px;
+}
+.main-tabs {
+  display: flex; flex-direction: column; gap: 4px;
+}
+.main-tab-btn {
+  width: 100%; text-align: left;
+  display: flex; align-items: center; gap: 11px;
+  background: transparent; border: none; border-radius: 12px;
+  color: #475569; font-family: inherit; font-size: 0.88rem; font-weight: 600;
+  padding: 11px 12px; cursor: pointer; transition: all 0.18s;
+}
+.main-tab-btn i { width: 18px; text-align: center; font-size: 0.92rem; color: #64748B; }
+.main-tab-btn:hover { background: var(--surface-soft); color: var(--text); }
+.main-tab-btn.active {
+  background: var(--blue-soft); color: var(--blue); font-weight: 700;
+}
+.main-tab-btn.active i { color: var(--blue); }
+
+.sidebar-divider {
+  height: 1px; background: var(--border); margin: 18px 8px 14px;
+}
+.logout-btn {
+  width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: #fff; border: 1px solid var(--danger-border); color: var(--danger);
+  border-radius: 12px; padding: 10px 14px; font-family: inherit;
+  font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: all 0.18s;
+}
+.logout-btn:hover { background: var(--danger-bg); }
+
+/* Right Main Content */
+.main-content { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+
+.page-header-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px 28px;
+  box-shadow: var(--shadow);
+}
+.page-eyebrow {
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+}
+.page-title {
+  font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em;
+  color: var(--text); margin-bottom: 6px;
+}
+.page-sub {
+  font-size: 0.9rem; color: var(--muted); line-height: 1.5;
+}
+
+/* KPI Row */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+}
+.kpi-label {
+  font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+}
+.kpi-value {
+  font-size: 1.75rem; font-weight: 800; color: var(--text);
+  letter-spacing: -0.02em;
+}
+.kpi-value.blue { color: var(--blue); }
+
+/* Tab Panels */
+.main-tab-panel { display: none; }
+.main-tab-panel.active { display: flex; flex-direction: column; gap: 18px; }
+
+/* White Section Card */
+.surface-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+}
+
+.info-box {
+  background: var(--blue-soft); border: 1px solid var(--blue-border);
+  border-radius: 12px; padding: 13px 16px; margin-bottom: 18px;
+  font-size: 0.85rem; color: #1E40AF; line-height: 1.55;
+}
+.info-box strong { color: var(--blue); }
+
+/* Score Rows (matching reference list cards) */
+.score-table { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+.score-row {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 16px 20px; display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.score-row:hover {
+  border-color: var(--blue-border);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.06);
+}
+.score-left { display: flex; flex-direction: column; gap: 4px; }
+.score-title-row { display: flex; align-items: center; gap: 10px; }
+.score-name { font-weight: 700; font-size: 1.02rem; color: var(--text); }
+.rank-pill {
+  font-size: 0.72rem; font-weight: 700;
+  background: var(--blue-soft); color: var(--blue);
+  padding: 3px 10px; border-radius: 9999px;
+}
+.score-sub { font-size: 0.8rem; color: var(--muted); }
+.score-inp-wrap { display: flex; align-items: center; gap: 10px; }
+.score-input {
+  background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px;
+  color: var(--text); font-family: 'Space Mono', monospace; font-size: 0.95rem; font-weight: 700;
+  padding: 9px 12px; width: 105px; transition: border-color 0.2s;
+}
+.score-input:focus { outline: none; border-color: var(--blue); }
+
+/* Meta & Inputs */
+.meta-card {
+  background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px;
+  padding: 18px 20px; margin-bottom: 16px;
+}
+.meta-label {
+  font-size: 0.74rem; font-weight: 800; color: var(--muted);
+  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;
+}
+.meta-value {
+  font-family: 'Space Mono', monospace; font-size: 1.55rem; font-weight: 700; color: var(--blue);
+}
+.rt-field { display: flex; flex-direction: column; gap: 8px; }
+.field-label {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 4px; display: block;
+}
+.meta-input {
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+  color: var(--text); font-family: inherit; font-size: 1rem;
+  padding: 10px 14px; transition: border-color 0.2s;
+}
+.meta-input:focus { outline: none; border-color: var(--blue); }
+
+/* Category Tabs */
+.cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.cat-tab {
+  background: var(--surface-soft); border: 1px solid var(--border); border-radius: 9999px;
+  color: var(--muted); font-size: 0.76rem; font-family: inherit; font-weight: 700;
+  padding: 7px 15px; cursor: pointer; transition: all 0.18s; letter-spacing: 0.04em;
+}
+.cat-tab:hover { border-color: var(--blue-border); color: var(--blue); }
+.cat-tab.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+.cat-panel { display: none; }
+.cat-panel.active { display: block; }
+
+/* Programme Cards */
+.prog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; width: 100%; }
+.prog-card-edit {
+  background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px;
+  padding: 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.prog-name-label { font-weight: 800; font-size: 0.9rem; color: var(--blue); }
+.place-row {
+  display: flex; flex-direction: column; gap: 6px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.place-row:last-child { border-bottom: none; padding-bottom: 0; }
+.place-label { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+.prog-winner-inp, .prog-sector-sel {
+  background: #fff; border: 1px solid var(--border); border-radius: 8px;
+  color: var(--text); font-family: inherit; font-size: 0.86rem;
+  padding: 8px 10px; width: 100%;
+}
+.prog-winner-inp:focus, .prog-sector-sel:focus { outline: none; border-color: var(--blue); }
+
+/* Buttons */
+.save-btn {
+  background: #fff; border: 1px solid var(--border); color: var(--text);
+  border-radius: 10px; padding: 8px 16px; font-size: 0.82rem; font-weight: 700;
+  font-family: inherit; cursor: pointer; transition: all 0.18s;
+}
+.save-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+.btn-primary {
+  background: var(--blue); color: #fff; border: none; border-radius: 10px;
+  font-family: inherit; font-size: 0.92rem; font-weight: 700;
+  padding: 11px 24px; cursor: pointer; transition: all 0.18s;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+}
+.btn-primary:hover { background: #1D4ED8; transform: translateY(-1px); }
+.save-all-wrap { display: flex; justify-content: flex-end; }
+
+/* Sliders & Controls */
+.slider-row { display:flex; align-items:center; gap:6px; }
+.slider-row input[type=range] { flex:1; accent-color: var(--blue); }
+.nudge-btn {
+  width:28px; height:28px; border-radius:8px; border:1px solid var(--border);
+  background:#fff; color:var(--text); font-size:0.95rem; font-weight:700;
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.nudge-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+/* Toast */
+#toast {
+  position: fixed; bottom: 24px; right: 24px;
+  background: var(--text); color: #fff;
+  font-weight: 700; padding: 12px 20px; border-radius: 12px; font-size: 0.88rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2);
+  opacity: 0; transform: translateY(12px); transition: all 0.25s;
+  pointer-events: none; z-index: 999;
+}
+#toast.show { opacity: 1; transform: translateY(0); }
+
+/* Footer */
+.admin-footer {
+  margin-top: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+  color: var(--muted); font-size: 0.82rem;
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 960px) {
+  .workspace-layout { grid-template-columns: 1fr; }
+  .sidebar-card { position: static; }
+  .kpi-grid { grid-template-columns: 1fr; }
+  .ep-layout-grid { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 600px) {
+  #dashboard { padding: 12px 12px 24px; }
+  .prog-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+<script>
+  // ── SIMPLE TEST CREDENTIALS ──
+  const TEST_EMAIL = 'admin@cognizia.com';
+  const TEST_PASS  = '123456';
+
+  // ── 12 RESULT POSTER TEMPLATE SLOTS ──
+  const DEFAULT_TEMPLATES = {
+    template_1:  '', template_2:  '', template_3:  '', template_4:  '',
+    template_5:  '', template_6:  '', template_7:  '', template_8:  '',
+    template_9:  '', template_10: '', template_11: '', template_12: ''
+  };
+
+  function getTemplates() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('cognizia_templates') || '{}');
+      return { ...DEFAULT_TEMPLATES, ...saved };
+    } catch (e) { return { ...DEFAULT_TEMPLATES }; }
+  }
+
+  // ── TEAMS ──
+  const SECTORS = ['Team Samarkand', 'Team Damascus', 'Team Cordova'];
+  const SECTOR_KEYS = {
+    'Team Samarkand': 'team_samarkand',
+    'Team Damascus':  'team_damascus',
+    'Team Cordova':   'team_cordova',
+  };
+
+  // ── ALL CATEGORIES AND PROGRAMMES ──
+  const PROGRAMME_DATA = {
+    "SENIOR": [
+      "READING MALAYALAM","READING ENGLISH","READING ARABIC","READING ARABI MALAYALAM",
+      "READING HINDI","READING URDU","DICTATION ENGLISH","DICTATION MALAYALAM",
+      "DICTATION ARABIC","DICTATION ARABI MALAYALAM","DICTATION HINDI","DICTATION URDU",
+      "FIQH TEST","NEHV TEST","TRANSLATION ENGLISH TO MALAYALAM","QUIZ (ISLAMIC)",
+      "QUIZ (GENERAL)","ESSAY ARABIC","ESSAY MALAYALAM","TRANSLATION MALAYALAM TO ENGLISH",
+      "TRANSLATION MALAYALAM TO ARABIC","HADHAD TEST","MOULID RECITATION (1)",
+      "MOULID RECITATION (2)","QIRA'TH","QUIZ (INDEPENDENCE DAY)","CAPTION WRITING","HADHEES MUSABAKA"
+    ],
+    "JUNIOR": [
+      "READING MALAYALAM","READING ENGLISH","READING ARABIC","READING ARABI MALAYALAM",
+      "READING HINDI","READING URDU","DICTATION ENGLISH","DICTATION MALAYALAM",
+      "DICTATION ARABIC","DICTATION ARABI MALAYALAM","DICTATION HINDI","DICTATION URDU",
+      "FIQH TEST","NEHV TEST","MULAFAZA","QUIZ (ISLAMIC)","QUIZ (GENERAL)",
+      "ESSAY ENGLISH","ESSAY MALAYALAM","STORY WRITING","POEM WRITING","HADHAD TEST",
+      "MOULID RECITATION (SHARAFUL ANAM)","MOULID RECITATION (MANQOOS)","QIRA'TH",
+      "QUIZ (INDEPENDENCE DAY)","MADH SONG","MALAYALAM SPEECH","HADHEES MUSABAKA"
+    ],
+    "SUB JUNIOR": [
+      "READING MALAYALAM","READING ENGLISH","READING ARABIC","READING ARABI MALAYALAM",
+      "READING HINDI","READING URDU","DICTATION ENGLISH","DICTATION MALAYALAM",
+      "DICTATION ARABIC","DICTATION ARABI MALAYALAM","DICTATION HINDI","DICTATION URDU",
+      "FIQH TEST","NEHV TEST","BAITH MUSHARA","QUIZ (ISLAMIC)","QUIZ (GENERAL)",
+      "HIFZUL QUR'AN","ESSAY MALAYALAM","STORY WRITING","POEM WRITING","HADHAD TEST",
+      "MOULID RECITATION (SHARAFUL ANAM)","MOULID RECITATION (MANQOOS)","QIRA'TH",
+      "QUIZ (INDEPENDENCE DAY)","HIFZUL ADHKAR","MADH SONG","SPEECH MALAYALAM"
+    ],
+    "GENERAL": [
+      "GENERAL MAALA","GENERAL MOULID","GENERAL BURDHA",
+      "GENERAL GROUP SONG","GENERAL MAPPILA SONG","GENERAL ARABIC SONG"
+    ]
+  };
+
+  if (!localStorage.getItem('cognizia_v2_seeded')) {
+    localStorage.setItem('cognizia_scoreboard', JSON.stringify({
+      team_samarkand: { score: 120, name: 'Team Samarkand' },
+      team_damascus: { score: 135, name: 'Team Damascus' },
+      team_cordova: { score: 110, name: 'Team Cordova' },
+      _meta: { rcText: 'After 3 Results' }
+    }));
+    localStorage.setItem('cognizia_winners', JSON.stringify({
+      'SENIOR': {
+        'READING_MALAYALAM': {
+          p1: { name: 'Ameen', sector: 'Team Damascus' },
+          p2: { name: 'Rihan', sector: 'Team Samarkand' },
+          p3: { name: 'Salman', sector: 'Team Cordova' },
+          template: 'template_1'
+        }
+      }
+    }));
+    localStorage.setItem('cognizia_v2_seeded', '1');
+  }
+
+  const TAB_HEADERS = {
+    'tab-scores': {
+      eyebrow: 'SCOREBOARD',
+      title: 'Cognizia Team Scores',
+      sub: 'Update live team points and standings for Team Samarkand, Team Damascus, and Team Cordova.'
+    },
+    'tab-resulttext': {
+      eyebrow: 'STATUS BANNER',
+      title: 'Result Counter Text',
+      sub: 'Set the announcement label shown on the public scoreboard.'
+    },
+    'tab-winners': {
+      eyebrow: 'COMPETITION RESULTS',
+      title: 'Programme Winners',
+      sub: 'Assign 1st, 2nd, and 3rd place winners, their teams, and the poster template for each programme.'
+    },
+    'tab-participants': {
+      eyebrow: 'E-POSTER STUDIO',
+      title: 'Poster Layout & 12 Templates',
+      sub: 'Edit the image link and text layout for each of the 12 result poster templates.'
+    },
+    'tab-posters': {
+      eyebrow: 'PUBLIC GALLERY',
+      title: 'Gallery Posters',
+      sub: 'Add or remove downloadable poster image URLs displayed on the public site.'
+    }
+  };
+
+  function checkAuth() {
+    const loggedIn = localStorage.getItem('cognizia_admin_logged_in') === 'true';
+    if (loggedIn) {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('dashboard').style.display   = 'block';
+      document.getElementById('userEmail').textContent = 'Admin';
+      init();
+    } else {
+      document.getElementById('loginScreen').style.display = 'flex';
+      document.getElementById('dashboard').style.display   = 'none';
+    }
+  }
+
+  window.autoFillLogin = () => {
+    document.getElementById('email').value = TEST_EMAIL;
+    document.getElementById('pass').value  = TEST_PASS;
+    document.getElementById('loginErr').textContent = '';
+  };
+
+  window.doLogin = () => {
+    const email = document.getElementById('email').value.trim();
+    const pass  = document.getElementById('pass').value;
+    const errEl = document.getElementById('loginErr');
+    errEl.textContent = '';
+    if (email === TEST_EMAIL && pass === TEST_PASS) {
+      localStorage.setItem('cognizia_admin_logged_in', 'true');
+      checkAuth();
+    } else {
+      errEl.textContent = 'Invalid credentials. Click "Auto Fill" to use test login.';
+    }
+  };
+
+  window.doLogout = () => {
+    localStorage.removeItem('cognizia_admin_logged_in');
+    checkAuth();
+  };
+
+  window.switchTab = (id) => {
+    document.querySelectorAll('.main-tab-btn').forEach(b => {
+      b.classList.toggle('active', b.id === id + '-btn');
+    });
+    document.querySelectorAll('.main-tab-panel').forEach(p => {
+      p.classList.toggle('active', p.id === id + '-panel');
+    });
+    const h = TAB_HEADERS[id];
+    if (h) {
+      document.getElementById('pageEyebrow').textContent = h.eyebrow;
+      document.getElementById('pageTitle').textContent   = h.title;
+      document.getElementById('pageSub').textContent     = h.sub;
+    }
+  };
+
+  function updateKPIs() {
+    const sb = JSON.parse(localStorage.getItem('cognizia_scoreboard') || '{}');
+    const rows = Object.keys(SECTOR_KEYS).map(name => ({
+      name,
+      score: sb[SECTOR_KEYS[name]]?.score ?? 0
+    })).sort((a, b) => b.score - a.score);
+
+    const leader = rows[0] ? `${rows[0].name}` : '—';
+    const leaderPts = rows[0] ? rows[0].score : 0;
+
+    let posterCount = 0;
+    try { posterCount = (JSON.parse(localStorage.getItem('cognizia_posters') || '[]') || []).length; } catch(e) {}
+
+    const k1 = document.getElementById('kpiTeams');
+    const k2 = document.getElementById('kpiLeader');
+    const k3 = document.getElementById('kpiProgs');
+    const pc = document.getElementById('posterCountBadge');
+    if (k1) k1.textContent = Object.keys(SECTOR_KEYS).length;
+    if (k2) k2.textContent = `${leader} (${leaderPts})`;
+    if (k3) k3.textContent = Object.values(PROGRAMME_DATA).reduce((a, b) => a + b.length, 0);
+    if (pc) pc.textContent = `(${posterCount})`;
+  }
+
+  function init() {
+    buildScoreTab();
+    buildResultTextTab();
+    buildWinnersTab();
+    buildParticipantsTab();
+    buildPostersTab();
+    switchTab('tab-scores');
+    loadAll();
+    loadPosters();
+    updateKPIs();
+  }
+
+  function renderScoresSorted(d) {
+    const table = document.querySelector('.score-table');
+    if (!table) return;
+    const rows = Object.keys(SECTOR_KEYS).map(name => ({
+      name,
+      key: SECTOR_KEYS[name],
+      score: d[SECTOR_KEYS[name]]?.score ?? 0,
+    })).sort((a, b) => b.score - a.score);
+
+    table.innerHTML = '';
+    rows.forEach(({ name, key, score }, idx) => {
+      const row = document.createElement('div');
+      row.className = 'score-row';
+      row.innerHTML = `
+        <div class="score-left">
+          <div class="score-title-row">
+            <span class="score-name">${name}</span>
+            <span class="rank-pill">Rank #${idx + 1}</span>
+          </div>
+          <div class="score-sub">Current Points: ${score}</div>
+        </div>
+        <div class="score-inp-wrap">
+          <input type="number" class="score-input" id="score_${key}" value="${score}" min="0"/>
+          <button class="save-btn" onclick="saveScore('${key}','${name}')">Save</button>
+        </div>
+      `;
+      table.appendChild(row);
+    });
+  }
+
+  function loadAll() {
+    const sb = JSON.parse(localStorage.getItem('cognizia_scoreboard') || '{}');
+    renderScoresSorted(sb);
+    const meta = sb['_meta'] || {};
+    if (document.getElementById('rcText')) {
+      document.getElementById('rcText').value = meta.rcText ?? 'After 0 Results';
+      updatePreview();
+    }
+
+    const wd = JSON.parse(localStorage.getItem('cognizia_winners') || '{}');
+    Object.keys(PROGRAMME_DATA).forEach(cat => {
+      PROGRAMME_DATA[cat].forEach(prog => {
+        const key = safeKey(cat + '__' + prog);
+        const entry = wd[cat] && wd[cat][safeKey(prog)];
+        if (!entry) return;
+        [1,2,3].forEach(place => {
+          const p = entry['p' + place] || {};
+          const ne = document.getElementById('w_name_' + key + '_' + place);
+          const se = document.getElementById('w_sect_' + key + '_' + place);
+          if (ne) ne.value = p.name || '';
+          if (se) se.value = p.sector || '';
+        });
+        const te = document.getElementById('w_tpl_' + key);
+        if (te) te.value = entry.template || '';
+      });
+    });
+  }
+
+  function safeKey(s) { return s.replace(/[^a-zA-Z0-9]/g, '_'); }
+
+  function buildScoreTab() {
+    const c = document.getElementById('scoreTabContent');
+    c.innerHTML = `
+      <div class="surface-card">
+        <div class="score-table"></div>
+        <div class="save-all-wrap">
+          <button id="saveAllScoresBtn" class="btn-primary" onclick="saveAllScores()">💾 Save All Scores</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function buildResultTextTab() {
+    const c = document.getElementById('resultTextTabContent');
+    c.innerHTML = `
+      <div class="surface-card">
+        <div class="info-box">Type the scoreboard status text. It appears at the top of the public scoreboard.</div>
+        <div class="meta-card">
+          <div class="meta-label">Live Preview</div>
+          <div class="meta-value" id="resultPreview">After 0 Results</div>
+        </div>
+        <div class="rt-field" style="max-width:420px">
+          <label class="field-label">Scoreboard Text</label>
+          <input type="text" class="meta-input" style="width:100%" id="rcText" value="After 0 Results" oninput="updatePreview()" placeholder="After 0 Results"/>
+        </div>
+        <div class="save-all-wrap" style="margin-top:20px">
+          <button class="btn-primary" onclick="saveResultText()">💾 Save Result Text</button>
+        </div>
+      </div>
+    `;
+  }
+
+  window.updatePreview = () => {
+    const val = document.getElementById('rcText')?.value || '';
+    const prev = document.getElementById('resultPreview');
+    if (prev) prev.textContent = val || 'After 0 Results';
+  };
+
+  window.saveResultText = () => {
+    const text = document.getElementById('rcText').value.trim();
+    const sb = JSON.parse(localStorage.getItem('cognizia_scoreboard') || '{}');
+    sb['_meta'] = { rcText: text };
+    localStorage.setItem('cognizia_scoreboard', JSON.stringify(sb));
+    showToast('✓ Result text saved');
+  };
+
+  function buildWinnersTab() {
+    const c = document.getElementById('winnersTabContent');
+    c.innerHTML = '';
+    const wrap = document.createElement('div');
+    wrap.className = 'surface-card';
+
+    const info = document.createElement('div');
+    info.className = 'info-box';
+    info.innerHTML = 'Enter winner names and select their team for each programme. Click <strong>Save Category</strong> to update.';
+    wrap.appendChild(info);
+
+    const catTabs = document.createElement('div');
+    catTabs.className = 'cat-tabs';
+    Object.keys(PROGRAMME_DATA).forEach((cat, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'cat-tab' + (i === 0 ? ' active' : '');
+      btn.textContent = cat;
+      btn.onclick = () => switchCatTab(cat);
+      btn.id = 'cattab_' + safeKey(cat);
+      catTabs.appendChild(btn);
+    });
+    wrap.appendChild(catTabs);
+
+    Object.keys(PROGRAMME_DATA).forEach((cat, i) => {
+      const panel = document.createElement('div');
+      panel.className = 'cat-panel' + (i === 0 ? ' active' : '');
+      panel.id = 'catpanel_' + safeKey(cat);
+      const progs = PROGRAMME_DATA[cat];
+      let html = `<div class="prog-grid">`;
+      progs.forEach(prog => {
+        const key = safeKey(cat + '__' + prog);
+        const sectorOptions = SECTORS.map(s => `<option value="${s}">${s}</option>`).join('');
+        const placesHtml = [['1st','🥇'],['2nd','🥈'],['3rd','🥉']].map(([label, icon], idx) => {
+          const place = idx + 1;
+          return `
+            <div class="place-row">
+              <span class="place-label">${icon} ${label} Place</span>
+              <input type="text" class="prog-winner-inp" id="w_name_${key}_${place}" placeholder="Winner name…"/>
+              <select class="prog-sector-sel" id="w_sect_${key}_${place}">
+                <option value="">— Team —</option>
+                ${sectorOptions}
+              </select>
+            </div>`;
+        }).join('');
+        const tplOptions = Array.from({ length: 12 }, (_, tIdx) => {
+          const n = tIdx + 1;
+          return `<option value="template_${n}">Template ${n}</option>`;
+        }).join('');
+        html += `
+          <div class="prog-card-edit">
+            <div class="prog-name-label">${prog}</div>
+            ${placesHtml}
+            <div class="place-row" style="margin-top:4px;padding-top:8px;border-top:1px dashed var(--border);">
+              <span class="place-label">🖼️ Poster Template</span>
+              <select class="prog-sector-sel" id="w_tpl_${key}">
+                <option value="">— Select Template (1–12) —</option>
+                ${tplOptions}
+              </select>
+            </div>
+          </div>`;
+      });
+      html += `</div>`;
+      html += `<div class="save-all-wrap" style="margin-top:20px"><button class="btn-primary" onclick="saveCategory('${cat}')">💾 Save ${cat}</button></div>`;
+      panel.innerHTML = html;
+      wrap.appendChild(panel);
+    });
+    c.appendChild(wrap);
+  }
+
+  window.switchCatTab = (cat) => {
+    document.querySelectorAll('#winnersTabContent .cat-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('#winnersTabContent .cat-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('cattab_' + safeKey(cat))?.classList.add('active');
+    document.getElementById('catpanel_' + safeKey(cat))?.classList.add('active');
+  };
+
+  window.saveCategory = (cat) => {
+    const progs = PROGRAMME_DATA[cat];
+    const updates = {};
+    for (const prog of progs) {
+      const key = safeKey(cat + '__' + prog);
+      const entry = {};
+      [1,2,3].forEach(place => {
+        const name = document.getElementById('w_name_' + key + '_' + place)?.value?.trim() || '';
+        const sector = document.getElementById('w_sect_' + key + '_' + place)?.value || '';
+        entry['p' + place] = { name, sector };
+      });
+      entry.template = document.getElementById('w_tpl_' + key)?.value || '';
+      updates[safeKey(prog)] = entry;
+    }
+    const wd = JSON.parse(localStorage.getItem('cognizia_winners') || '{}');
+    wd[cat] = updates;
+    localStorage.setItem('cognizia_winners', JSON.stringify(wd));
+    showToast('✓ ' + cat + ' saved');
+  };
+
+  function showToast(msg, isErr) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.background = isErr ? '#EF4444' : '#0F172A';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  window.saveScore = (key, name) => {
+    const val = parseInt(document.getElementById('score_' + key)?.value) || 0;
+    const sb = JSON.parse(localStorage.getItem('cognizia_scoreboard') || '{}');
+    sb[key] = { score: val, name };
+    localStorage.setItem('cognizia_scoreboard', JSON.stringify(sb));
+    renderScoresSorted(sb);
+    updateKPIs();
+    showToast('✓ ' + name + ' saved');
+  };
+
+  window.saveAllScores = () => {
+    const sb = JSON.parse(localStorage.getItem('cognizia_scoreboard') || '{}');
+    Object.entries(SECTOR_KEYS).forEach(([name, key]) => {
+      const val = parseInt(document.getElementById('score_' + key)?.value) || 0;
+      sb[key] = { score: val, name };
+    });
+    localStorage.setItem('cognizia_scoreboard', JSON.stringify(sb));
+    renderScoresSorted(sb);
+    updateKPIs();
+    showToast('✓ All scores saved!');
+  };
+
+  function buildPostersTab() {
+    const c = document.getElementById('postersTabContent');
+    c.innerHTML = `
+      <div class="surface-card">
+        <div class="info-box">
+          Paste image URLs below for the public Gallery. Each poster will appear with Download and Share buttons.
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Poster URLs</div>
+          <div id="posterUrlsList" style="display:flex; flex-direction:column; gap:10px; margin-top:12px;"></div>
+          <button class="save-btn" onclick="addPosterField('')" style="margin-top:14px; width:100%;">＋ Add Link</button>
+        </div>
+        <div class="save-all-wrap" style="margin-top:20px;">
+          <button class="btn-primary" onclick="savePosters()">💾 Save Posters</button>
+        </div>
+      </div>
+    `;
+  }
+
+  window.addPosterField = (url) => {
+    const list = document.getElementById('posterUrlsList');
+    if (!list) return;
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex; gap:8px; align-items:center;';
+    row.innerHTML = `
+      <input type="text" value="${url}" placeholder="https://example.com/poster.jpg"
+        style="flex:1; background:#fff; border:1px solid var(--border); border-radius:8px; color:var(--text); font-family:'Space Mono',monospace; font-size:0.82rem; padding:9px 12px; outline:none;"
+        onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'"/>
+      <button onclick="removePosterField(this)"
+        style="background:var(--danger-bg); border:1px solid var(--danger-border); color:var(--danger); border-radius:8px; width:36px; height:36px; font-size:1.1rem; cursor:pointer; flex-shrink:0;"
+        >×</button>
+    `;
+    list.appendChild(row);
+  };
+
+  window.removePosterField = (btn) => {
+    btn.closest('div').remove();
+    savePosters();
+    showToast('✓ Poster removed!');
+  };
+
+  window.savePosters = () => {
+    const inputs = document.querySelectorAll('#posterUrlsList input');
+    const urls = Array.from(inputs).map(i => i.value.trim()).filter(Boolean);
+    localStorage.setItem('cognizia_posters', JSON.stringify(urls));
+    updateKPIs();
+    showToast(urls.length ? '✓ ' + urls.length + ' poster(s) saved!' : '✓ Posters cleared!');
+  };
+
+  function loadPosters() {
+    let urls = [];
+    try { urls = JSON.parse(localStorage.getItem('cognizia_posters') || '[]') || []; } catch(e) {}
+    const list = document.getElementById('posterUrlsList');
+    if (!list) return;
+    list.innerHTML = '';
+    urls.forEach(url => addPosterField(url));
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('pass')?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') window.doLogin();
+    });
+    checkAuth();
+  });
+
+  // ── BUILD POSTER LAYOUT TAB (EDIT TEXT & IMAGE FOR EACH OF THE 12 TEMPLATES) ──
+  const EP_TEMPLATES = Array.from({ length: 12 }, (_, i) => `template_${i + 1}`);
+  let currentEPTpl = 'template_1';
+  let epTemplateImgs = {};
+
+  function tplLabel(tplKey) {
+    return 'Template ' + tplKey.replace('template_', '');
+  }
+
+  function buildParticipantsTab() {
+    const c = document.getElementById('participantsTabContent');
+    const FONTS = [
+      'Arial','Arial Black','Georgia','Times New Roman','Courier New','Verdana','Trebuchet MS',
+      'Montserrat','Playfair Display','Roboto','Lato','Poppins','Abril Fatface','Raleway','Oswald',
+      'Space Mono','Syne','DM Sans'
+    ];
+    const fontOptions = FONTS.map(f => `<option value="${f}">${f}</option>`).join('');
+    const fontRow = (id) => `
+      <div style="grid-column:1/-1">
+        <label class="field-label">Font</label>
+        <select id="ep_${id}_font" onchange="drawPreview()"
+          style="width:100%;background:#fff;border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:inherit;font-size:0.86rem;padding:8px 10px;cursor:pointer;">
+          ${fontOptions}
+        </select>
+      </div>`;
+
+    const tplTabs = EP_TEMPLATES.map(tpl =>
+      `<button class="cat-tab${tpl === currentEPTpl ? ' active' : ''}" data-tpl="${tpl}" onclick="switchEPTpl('${tpl}')">${tplLabel(tpl)}</button>`
+    ).join('');
+
+    c.innerHTML = `
+      <div class="surface-card">
+        <div class="info-box">Select a template (<strong>Template 1 – Template 12</strong>), paste its image link, and adjust the text layout. You can then choose which template to use on each result in the <strong>Winners</strong> tab.</div>
+        <div class="cat-tabs" id="ep-tpl-tabs" style="margin-bottom:16px;">${tplTabs}</div>
+
+        <div class="meta-card">
+          <div class="meta-label">🖼️ <span id="ep-url-label">Template 1</span> Image URL</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center;">
+            <input type="text" id="ep_template_url" placeholder="Paste image link for Template 1..."
+              style="flex:1;min-width:220px;background:#fff;border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Space Mono',monospace;font-size:0.82rem;padding:9px 12px;outline:none;"
+              oninput="loadCurrentTemplateAndDraw()"/>
+            <button class="save-btn" onclick="loadCurrentTemplateAndDraw()">🔄 Reload</button>
+          </div>
+        </div>
+
+        <div class="ep-layout-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="meta-card">
+              <div class="meta-label">🏷️ Category Label</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
+                <div><label class="field-label">X Position</label><div class="slider-row"><button class="nudge-btn" onclick="nudge('category_x',-1)">−</button><input type="range" min="0" max="1" step="0.01" id="ep_category_x" oninput="updateEPLabel('category_x');drawPreview()"><button class="nudge-btn" onclick="nudge('category_x',1)">+</button></div><span id="ep_category_x_val" style="font-size:0.78rem;color:var(--muted);">0.30</span></div>
+                <div><label class="field-label">Y Position</label><div class="slider-row"><button class="nudge-btn" onclick="nudge('category_y',-1)">−</button><input type="range" min="0" max="1" step="0.01" id="ep_category_y" oninput="updateEPLabel('category_y');drawPreview()"><button class="nudge-btn" onclick="nudge('category_y',1)">+</button></div><span id="ep_category_y_val" style="font-size:0.78rem;color:var(--muted);">0.22</span></div>
+                <div><label class="field-label">Size</label><div class="slider-row"><button class="nudge-btn" onclick="nudge('category_size',-1)">−</button><input type="range" min="0.01" max="0.15" step="0.005" id="ep_category_size" oninput="updateEPLabel('category_size');drawPreview()"><button class="nudge-btn" onclick="nudge('category_size',1)">+</button></div><span id="ep_category_size_val" style="font-size:0.78rem;color:var(--muted);">0.038</span></div>
+                <div><label class="field-label">Color</label><input type="color" id="ep_category_color" value="#444444" oninput="drawPreview()" style="width:100%;height:34px;border-radius:8px;border:1px solid var(--border);background:#fff;cursor:pointer;"></div>
+                <div style="grid-column:1/-1"><label class="field-label">Rotation (°)</label><div class="slider-row"><button class="nudge-btn" onclick="nudge('category_rot',-1)">−</button><input type="range" min="-180" max="180" step="1" id="ep_category_rot" oninput="updateEPLabel('category_rot');drawPreview()"><button class="nudge-btn" onclick="nudge('category_rot',1)">+</button></div><span id="ep_category_rot_val" style="font-size:0.78rem;color:var(--muted);">0</span></div>
+                ${fontRow('category')}
+              </div>
+            </div>
+
+            <div class="meta-card">
+              <div class="meta-label">📌 Programme Name</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
+                <div><label class="field-label">X Position</label><div class="slider-row"><button class="nudge-btn" onclick="nudge('programme_x',-1)">−</button><input type="range" min="0" max="1" step="0.01" id="ep_programme_x" oninput="updateEPLabel('programme_x');drawPreview()"><button class="nudge-btn" onclick="nudge('programme_x',1)">+</button></div><span id="ep_programme_x_val" style="font-size:0.78rem;color:var(--muted);">0.30</span></div>
+                <div><label class="field-label">Y Position</label><div class="slider-row"><button class="nudge-btn" onclick="nudge('programme_y',-1)">−</button><input type="range" min="0" max="1" step="0.01" id="ep_programme_y" oninput="updateEPLabel('programme_y');drawPreview()"><button class="nudge-btn" onclick="nudge('programme_y',1)">+</button></div><span id="ep_programme_y_val" style="font-size:0.78rem;color:var(--muted);">0.28</span></div>
+                <div><label class="field-label">Size</label><div class="slider-row"><button class="nudge-btn" onclick="nudge('programme_size',-1)">−</button><input type="range" min="0.01" max="0.15" step="0.005" id="ep_programme_size" oninput="updateEPLabel('programme_size');drawPreview()"><button class="nudge-btn" onclick="nudge('programme_size',1)">+</button></div><span id="ep_programme_size_val" style="font-size:0.78rem;color:var(--muted);">0.052</span></div>
+                <div><label class="field-label">Color</label><input type="color" id="ep_programme_color" value="#1a1a2e" oninput="drawPreview()" style="width:100%;height:34px;border-radius:8px;border:1px solid var(--border);background:#fff;cursor:pointer;"></div>
+                <div style="grid-column:1/-1"><label class="field-label">Rotation (°)</label><div class="slider-row"><button class="nudge-btn" onclick="nudge('programme_rot',-1)">−</button><input type="range" min="-180" max="180" step="1" id="ep_programme_rot" oninput="updateEPLabel('programme_rot');drawPreview()"><button class="nudge-btn" onclick="nudge('programme_rot',1)">+</button></div><span id="ep_programme_rot_val" style="font-size:0.78rem;color:var(--muted);">0</span></div>
+                ${fontRow('programme')}
+              </div>
+            </div>
+
+            <div class="meta-card">
+              <div class="meta-label">🏆 Winner Names</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
+                <div><label class="field-label">X Position</label><div class="slider-row"><button class="nudge-btn" onclick="nudge('winners_nameX',-1)">−</button><input type="range" min="0" max="1" step="0.01" id="ep_winners_nameX" oninput="updateEPLabel('winners_nameX');drawPreview()"><button class="nudge-btn" onclick="nudge('winners_nameX',1)">+</button></div><span id="ep_winners_nameX_val" style="font-size:0.78rem;color:var(--muted);">0.12</span></div>
+                <div><label class="field-label">First Y</label><div class="slider-row"><button class="nudge-btn" onclick="nudge('winners_firstY',-1)">−</button><input type="range" min="0" max="1" step="0.01" id="ep_winners_firstY" oninput="updateEPLabel('winners_firstY');drawPreview()"><button class="nudge-btn" onclick="nudge('winners_firstY',1)">+</button></div><span id="ep_winners_firstY_val" style="font-size:0.78rem;color:var(--muted);">0.44</span></div>
+                <div><label class="field-label">Size</label><div class="slider-row"><button class="nudge-btn" onclick="nudge('winners_nameSize',-1)">−</button><input type="range" min="0.01" max="0.15" step="0.005" id="ep_winners_nameSize" oninput="updateEPLabel('winners_nameSize');drawPreview()"><button class="nudge-btn" onclick="nudge('winners_nameSize',1)">+</button></div><span id="ep_winners_nameSize_val" style="font-size:0.78rem;color:var(--muted);">0.048</span></div>
+                <div><label class="field-label">Gap</label><div class="slider-row"><button class="nudge-btn" onclick="nudge('winners_gap',-1)">−</button><input type="range" min="0.05" max="0.3" step="0.005" id="ep_winners_gap" oninput="updateEPLabel('winners_gap');drawPreview()"><button class="nudge-btn" onclick="nudge('winners_gap',1)">+</button></div><span id="ep_winners_gap_val" style="font-size:0.78rem;color:var(--muted);">0.115</span></div>
+                <div><label class="field-label">Color</label><input type="color" id="ep_winners_nameColor" value="#1a1a2e" oninput="drawPreview()" style="width:100%;height:34px;border-radius:8px;border:1px solid var(--border);background:#fff;cursor:pointer;"></div>
+                <div style="grid-column:1/-1"><label class="field-label">Rotation (°)</label><div class="slider-row"><button class="nudge-btn" onclick="nudge('winners_nameRot',-1)">−</button><input type="range" min="-180" max="180" step="1" id="ep_winners_nameRot" oninput="updateEPLabel('winners_nameRot');drawPreview()"><button class="nudge-btn" onclick="nudge('winners_nameRot',1)">+</button></div><span id="ep_winners_nameRot_val" style="font-size:0.78rem;color:var(--muted);">0</span></div>
+                ${fontRow('winners_name')}
+              </div>
+            </div>
+
+            <div class="meta-card">
+              <div class="meta-label">📍 Team Text</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
+                <div><label class="field-label">X Position</label><div class="slider-row"><button class="nudge-btn" onclick="nudge('winners_sectorX',-1)">−</button><input type="range" min="0" max="1" step="0.01" id="ep_winners_sectorX" oninput="updateEPLabel('winners_sectorX');drawPreview()"><button class="nudge-btn" onclick="nudge('winners_sectorX',1)">+</button></div><span id="ep_winners_sectorX_val" style="font-size:0.78rem;color:var(--muted);">0.12</span></div>
+                <div><label class="field-label">Offset Y</label><div class="slider-row"><button class="nudge-btn" onclick="nudge('winners_sectorOffsetY',-1)">−</button><input type="range" min="0.01" max="0.15" step="0.005" id="ep_winners_sectorOffsetY" oninput="updateEPLabel('winners_sectorOffsetY');drawPreview()"><button class="nudge-btn" onclick="nudge('winners_sectorOffsetY',1)">+</button></div><span id="ep_winners_sectorOffsetY_val" style="font-size:0.78rem;color:var(--muted);">0.052</span></div>
+                <div><label class="field-label">Size</label><div class="slider-row"><button class="nudge-btn" onclick="nudge('winners_sectorSize',-1)">−</button><input type="range" min="0.01" max="0.1" step="0.005" id="ep_winners_sectorSize" oninput="updateEPLabel('winners_sectorSize');drawPreview()"><button class="nudge-btn" onclick="nudge('winners_sectorSize',1)">+</button></div><span id="ep_winners_sectorSize_val" style="font-size:0.78rem;color:var(--muted);">0.032</span></div>
+                <div><label class="field-label">Color</label><input type="color" id="ep_winners_sectorColor" value="#666666" oninput="drawPreview()" style="width:100%;height:34px;border-radius:8px;border:1px solid var(--border);background:#fff;cursor:pointer;"></div>
+                <div style="grid-column:1/-1"><label class="field-label">Rotation (°)</label><div class="slider-row"><button class="nudge-btn" onclick="nudge('winners_sectorRot',-1)">−</button><input type="range" min="-180" max="180" step="1" id="ep_winners_sectorRot" oninput="updateEPLabel('winners_sectorRot');drawPreview()"><button class="nudge-btn" onclick="nudge('winners_sectorRot',1)">+</button></div><span id="ep_winners_sectorRot_val" style="font-size:0.78rem;color:var(--muted);">0</span></div>
+                ${fontRow('winners_sector')}
+              </div>
+            </div>
+
+            <div class="save-all-wrap">
+              <button class="btn-primary" onclick="saveEPSettings()">💾 Save Template Layout</button>
+            </div>
+          </div>
+
+          <div style="position:sticky;top:20px;align-self:start;">
+            <div class="meta-label" style="margin-bottom:10px;">👁️ Live Preview — <span id="ep-preview-tpl-label" style="color:var(--blue);">Template 1</span></div>
+            <canvas id="ep-preview-canvas" style="width:100%;border-radius:14px;border:1px solid var(--border);display:block;box-shadow:var(--shadow);"></canvas>
+          </div>
+        </div>
+      </div>
+    `;
+
+    loadEPTplSettings(currentEPTpl);
+  }
+
+  window.switchEPTpl = function(tpl) {
+    currentEPTpl = tpl;
+    document.querySelectorAll('#ep-tpl-tabs .cat-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tpl === tpl);
+    });
+    const lbl = tplLabel(tpl);
+    document.getElementById('ep-preview-tpl-label').textContent = lbl;
+    document.getElementById('ep-url-label').textContent = lbl;
+    const urlInp = document.getElementById('ep_template_url');
+    if (urlInp) urlInp.placeholder = 'Paste image link for ' + lbl + '...';
+    loadEPTplSettings(tpl);
+  };
+
+  function loadEPTplSettings(tpl) {
+    const all = JSON.parse(localStorage.getItem('cognizia_ep_settings') || '{}');
+    const s = all[tpl];
+    if (s) applyEPSettings(s);
+    else setDefaultSliders();
+
+    const tpls = getTemplates();
+    const urlEl = document.getElementById('ep_template_url');
+    if (urlEl) {
+      urlEl.value = (s && s.template_url) ? s.template_url : (tpls[tpl] || '');
+    }
+    loadCurrentTemplateAndDraw();
+  }
+
+  window.loadCurrentTemplateAndDraw = function() {
+    const urlEl = document.getElementById('ep_template_url');
+    const url = urlEl ? urlEl.value.trim() : '';
+    if (!url) { delete epTemplateImgs[currentEPTpl]; drawPreview(); return; }
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => { epTemplateImgs[currentEPTpl] = img; drawPreview(); };
+    img.onerror = () => { showToast('Image failed to load. Check URL.', true); };
+    img.src = url + (url.includes('?') ? '&' : '?') + 't=' + Date.now();
+  };
+
+  function setDefaultSliders() {
+    const defaults = {
+      category_x:'0.30', category_y:'0.22', category_size:'0.038', category_color:'#444444', category_rot:'0', category_font:'Arial',
+      programme_x:'0.30', programme_y:'0.28', programme_size:'0.052', programme_color:'#1a1a2e', programme_rot:'0', programme_font:'Arial',
+      winners_nameX:'0.12', winners_firstY:'0.44', winners_nameSize:'0.048', winners_gap:'0.115', winners_nameColor:'#1a1a2e', winners_nameRot:'0', winners_name_font:'Arial',
+      winners_sectorX:'0.12', winners_sectorOffsetY:'0.052', winners_sectorSize:'0.032', winners_sectorColor:'#666666', winners_sectorRot:'0', winners_sector_font:'Arial',
+    };
+    Object.entries(defaults).forEach(([k,v]) => {
+      const el = document.getElementById('ep_' + k);
+      if (el) el.value = v;
+      const lbl = document.getElementById('ep_' + k + '_val');
+      if (lbl) lbl.textContent = v;
+    });
+  }
+
+  function applyEPSettings(s) {
+    Object.entries(s).forEach(([k,v]) => {
+      const el = document.getElementById('ep_' + k);
+      if (el) el.value = v;
+      const lbl = document.getElementById('ep_' + k + '_val');
+      if (lbl) lbl.textContent = v;
+    });
+  }
+
+  window.updateEPLabel = (key) => {
+    const el = document.getElementById('ep_' + key);
+    const lbl = document.getElementById('ep_' + key + '_val');
+    if (el && lbl) lbl.textContent = parseFloat(el.value).toFixed(3);
+  };
+
+  window.nudge = function(id, dir) {
+    const el = document.getElementById('ep_' + id);
+    if (!el) return;
+    const step = parseFloat(el.step) || 0.01;
+    const min = parseFloat(el.min);
+    const max = parseFloat(el.max);
+    let val = parseFloat(el.value) + dir * step;
+    val = Math.min(max, Math.max(min, parseFloat(val.toFixed(6))));
+    el.value = val;
+    window.updateEPLabel(id);
+    window.drawPreview();
+  };
+
+  window.drawPreview = () => {
+    const canvas = document.getElementById('ep-preview-canvas');
+    if (!canvas) return;
+    const img = epTemplateImgs[currentEPTpl];
+    if (!img) {
+      canvas.width = 600; canvas.height = 400;
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 600, 400);
+      grad.addColorStop(0, '#EFF6FF');
+      grad.addColorStop(1, '#DBEAFE');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 600, 400);
+      ctx.fillStyle = '#2563EB';
+      ctx.font = 'bold 16px Plus Jakarta Sans, Arial';
+      ctx.textAlign = 'center';
+      ctx.fillText('Paste image URL for ' + tplLabel(currentEPTpl) + ' above', 300, 200);
+      return;
+    }
+    const W = img.naturalWidth;
+    const H = img.naturalHeight;
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, W, H);
+
+    const g = id => parseFloat(document.getElementById('ep_' + id)?.value || 0);
+    const c = id => document.getElementById('ep_' + id)?.value || '#000';
+    const f = id => document.getElementById('ep_' + id + '_font')?.value || 'Arial';
+    const deg = id => (parseFloat(document.getElementById('ep_' + id)?.value || 0) * Math.PI) / 180;
+
+    const drawRotated = (text, x, y, rotId) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(deg(rotId));
+      ctx.fillText(text, 0, 0);
+      ctx.restore();
+    };
+
+    ctx.fillStyle = c('category_color');
+    ctx.font = `${Math.round(W * g('category_size'))}px '${f('category')}', Arial`;
+    ctx.textAlign = 'left';
+    drawRotated('SENIOR', W * g('category_x'), H * g('category_y'), 'category_rot');
+
+    ctx.fillStyle = c('programme_color');
+    ctx.font = `bold ${Math.round(W * g('programme_size'))}px '${f('programme')}', Arial`;
+    drawRotated('READING MALAYALAM', W * g('programme_x'), H * g('programme_y'), 'programme_rot');
+
+    const sampleWinners = [{name:'Najib',sector:'Team Samarkand'},{name:'Sinan',sector:'Team Damascus'},{name:'Shafi',sector:'Team Cordova'}];
+    sampleWinners.forEach((w, i) => {
+      const y = H * g('winners_firstY') + (H * g('winners_gap') * i);
+      ctx.fillStyle = c('winners_nameColor');
+      ctx.font = `bold ${Math.round(W * g('winners_nameSize'))}px '${f('winners_name')}', Arial`;
+      ctx.textAlign = 'left';
+      drawRotated(w.name, W * g('winners_nameX'), y, 'winners_nameRot');
+      ctx.fillStyle = c('winners_sectorColor');
+      ctx.font = `${Math.round(W * g('winners_sectorSize'))}px '${f('winners_sector')}', Arial`;
+      drawRotated(w.sector, W * g('winners_sectorX'), y + H * g('winners_sectorOffsetY'), 'winners_sectorRot');
+    });
+  };
+
+  window.saveEPSettings = () => {
+    const keys = [
+      'category_x','category_y','category_size','category_color','category_rot','category_font',
+      'programme_x','programme_y','programme_size','programme_color','programme_rot','programme_font',
+      'winners_nameX','winners_firstY','winners_nameSize','winners_gap','winners_nameColor','winners_nameRot','winners_name_font',
+      'winners_sectorX','winners_sectorOffsetY','winners_sectorSize','winners_sectorColor','winners_sectorRot','winners_sector_font',
+    ];
+    const settings = {};
+    keys.forEach(k => {
+      const el = document.getElementById('ep_' + k);
+      if (el) settings[k] = el.value;
+    });
+    const urlEl = document.getElementById('ep_template_url');
+    const tplUrl = urlEl ? urlEl.value.trim() : '';
+    if (tplUrl) settings.template_url = tplUrl;
+
+    const all = JSON.parse(localStorage.getItem('cognizia_ep_settings') || '{}');
+    all[currentEPTpl] = settings;
+    localStorage.setItem('cognizia_ep_settings', JSON.stringify(all));
+
+    const tpls = getTemplates();
+    tpls[currentEPTpl] = tplUrl;
+    localStorage.setItem('cognizia_templates', JSON.stringify(tpls));
+
+    showToast('✓ Saved layout for ' + tplLabel(currentEPTpl) + '!');
+  };
+</script>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">COGNIZIA 2026</div>
+    <div class="login-title">Admin Login</div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="email" placeholder="admin@cognizia.com" autocomplete="username"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="pass" placeholder="••••••••" autocomplete="current-password"/>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:6px;">
+      <button class="login-btn" style="flex:1;" onclick="doLogin()">Sign In</button>
+      <button type="button" class="autofill-btn" onclick="autoFillLogin()">Auto Fill</button>
+    </div>
+    <div style="margin-top:12px;font-size:0.78rem;color:var(--muted);text-align:center;">
+      Test login: <code style="color:var(--blue);font-weight:700;">admin@cognizia.com</code> / <code style="color:var(--blue);font-weight:700;">123456</code>
+    </div>
+    <div id="loginErr"></div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <!-- Floating Pill Top Header -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <span class="top-bar-badge-dot"></span>
+      <span>Cognizia Admin</span>
+    </div>
+    <div class="top-bar-right">
+      <div class="admin-pill">
+        <i class="fa-regular fa-user"></i>
+        <span id="userEmail">Admin</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2-Column Layout -->
+  <div class="workspace-layout">
+    <!-- Left Sidebar -->
+    <aside class="sidebar-card">
+      <div class="sidebar-brand"><span>Cognizia</span> Portal</div>
+      <div class="sidebar-section-label">Admin Menu</div>
+      <div class="main-tabs">
+        <button class="main-tab-btn" id="tab-scores-btn" onclick="switchTab('tab-scores')">
+          <i class="fa-solid fa-trophy"></i> Scores (3)
+        </button>
+        <button class="main-tab-btn" id="tab-resulttext-btn" onclick="switchTab('tab-resulttext')">
+          <i class="fa-regular fa-file-lines"></i> Result Text
+        </button>
+        <button class="main-tab-btn" id="tab-winners-btn" onclick="switchTab('tab-winners')">
+          <i class="fa-solid fa-medal"></i> Winners (92)
+        </button>
+        <button class="main-tab-btn" id="tab-participants-btn" onclick="switchTab('tab-participants')">
+          <i class="fa-solid fa-palette"></i> Poster Layout (12)
+        </button>
+        <button class="main-tab-btn" id="tab-posters-btn" onclick="switchTab('tab-posters')">
+          <i class="fa-regular fa-images"></i> Posters <span id="posterCountBadge">(0)</span>
+        </button>
+      </div>
+      <div class="sidebar-divider"></div>
+      <button class="logout-btn" onclick="doLogout()">
+        <i class="fa-solid fa-right-from-bracket"></i> Log Out
+      </button>
+    </aside>
+
+    <!-- Right Main Panel -->
+    <main class="main-content">
+      <!-- Page Header Card -->
+      <div class="page-header-card">
+        <div class="page-eyebrow" id="pageEyebrow">SCOREBOARD</div>
+        <h1 class="page-title" id="pageTitle">Cognizia Team Scores</h1>
+        <p class="page-sub" id="pageSub">Update live team points and standings for Team Samarkand, Team Damascus, and Team Cordova.</p>
+      </div>
+
+      <!-- 3 KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Teams</div>
+          <div class="kpi-value" id="kpiTeams">3</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Leading Team</div>
+          <div class="kpi-value blue" id="kpiLeader">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Programmes</div>
+          <div class="kpi-value" id="kpiProgs">92</div>
+        </div>
+      </div>
+
+      <!-- Tab Panels -->
+      <div class="main-tab-panel" id="tab-scores-panel"><div id="scoreTabContent"></div></div>
+      <div class="main-tab-panel" id="tab-resulttext-panel"><div id="resultTextTabContent"></div></div>
+      <div class="main-tab-panel" id="tab-winners-panel"><div id="winnersTabContent"></div></div>
+      <div class="main-tab-panel" id="tab-participants-panel"><div id="participantsTabContent"></div></div>
+      <div class="main-tab-panel" id="tab-posters-panel"><div id="postersTabContent"></div></div>
+    </main>
+  </div>
+
+  <footer class="admin-footer">
+    <div><strong style="color:var(--blue);">Cognizia 2026</strong> &bull; December 05, 06 &bull; Vailathur, Athanikkal.</div>
+    <div>© 2026 Cognizia. All rights reserved.</div>
+  </footer>
+</div>
+
+<div id="toast"></div>
+</body>
+</html>
