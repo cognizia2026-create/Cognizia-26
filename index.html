@@ -14,16 +14,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=Poppins:wght@500;600&family=Montserrat:wght@400;700&family=Playfair+Display:wght@400;700&family=Roboto:wght@400;700&family=Lato:wght@400;700&family=Abril+Fatface&family=Raleway:wght@400;700&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    /* 3 CORE THEME COLORS: Deep Navy (#0A0E1A), Electric Cyan (#00E5FF), Royal Violet (#8B5CF6) */
-    --dark: #0A0E1A;
-    --off: #0F1528;
-    --card: #131B33;
-    --teal: #00E5FF;
-    --lime: #8B5CF6;
-    --hover-accent: #F43F5E;
-    --text: #F1F5F9;
-    --muted: #94A3B8;
-    --border: rgba(0, 229, 255, 0.16);
+    /* CREAM & WHITE THEME FOR HIGH-CONTRAST LOGO VISIBILITY */
+    --dark: #FFFDF7;
+    --off: #F7F4EC;
+    --card: #FFFFFF;
+    --teal: #0369A1;
+    --lime: #2563EB;
+    --hover-accent: #DC2626;
+    --text: #0F172A;
+    --muted: #475569;
+    --border: rgba(15, 23, 42, 0.12);
     --gold: #FFD700;
     --silver: #C0C0C0;
     --bronze: #cd7f32;
@@ -137,8 +137,8 @@
   min-height: unset;
   padding-bottom: 28px;
   z-index: 999;
-  background: #0F1528;
-  border-left: 1px solid rgba(255,255,255,0.07);
+  background: #FFFFFF;
+  border-left: 1px solid rgba(15,23,42,0.1);
   border-radius: 20px 0 0 20px;
   box-shadow: -8px 0 40px rgba(0,0,0,0.5);
   display: flex;
@@ -170,7 +170,7 @@
   padding: 14px 16px;
   border-radius: 14px;
   text-decoration: none;
-  color: #F1F5F9;
+  color: #0F172A;
   font-family: 'Poppins', sans-serif;
   font-size: 1rem;
   font-weight: 600;
@@ -182,8 +182,8 @@
   text-align: left;
 }
 .sidebar-nav-item:hover {
-  background: rgba(255,255,255,0.06);
-  color: #fff;
+  background: rgba(3,105,161,0.08);
+  color: var(--teal);
   transform: translateX(4px);
   text-decoration: none;
 }
@@ -229,8 +229,8 @@
 
 /* ─── HAMBURGER BUTTON (top-right) ─── */
 #sidebar-toggle {
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(15,23,42,0.05);
+  border: 1px solid rgba(15,23,42,0.14);
   border-radius: 10px;
   width: 42px; height: 42px;
   display: flex; flex-direction: column;
@@ -245,31 +245,32 @@
 #sidebar-toggle:hover { background: rgba(255,255,255,0.12); }
 #sidebar-toggle span {
   display: block; width: 18px; height: 2px;
-  background: #F1F5F9; border-radius: 2px;
+  background: #0F172A; border-radius: 2px;
 }
   /* ─── HERO ─── */
   .hero {
     min-height: 100vh;
     display: flex; flex-direction: column;
-    justify-content: center; align-items: flex-start;
-    padding: 40px 5% 60px;
+    justify-content: center; align-items: center;
+    text-align: center;
+    padding: 80px 5% 60px;
     position: relative; overflow: hidden;
   }
 .hero-bg {
   position: absolute; inset: 0; z-index: 0;
   background:
-    linear-gradient(160deg, rgba(0,229,255,0.18) 0%, transparent 40%),
-    linear-gradient(340deg, rgba(139,92,246,0.12) 0%, transparent 45%),
-    #0A0E1A;
+    radial-gradient(circle at 18% 20%, rgba(3, 105, 161, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 82% 80%, rgba(217, 119, 6, 0.08) 0%, transparent 45%),
+    linear-gradient(160deg, #FFFFFF 0%, #FDFBF5 50%, #F5EFE2 100%);
 }
 
   .hero-tag {
-    display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+    display: inline-flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap;
     background: rgba(0,229,255,0.12); color: var(--teal);
     border: 1px solid rgba(0,229,255,0.3);
     font-size:.90rem;
-    letter-spacing: 0.1em; padding:8px; 4px; border-radius: 100px;
-    margin-bottom: 8px; margin-top: 43px; position: relative; z-index: 1;
+    letter-spacing: 0.1em; padding: 8px 24px; border-radius: 100px;
+    margin: 24px auto 12px; position: relative; z-index: 1;
     animation: fadeUp 0.6s ease both;
   }
 
@@ -310,9 +311,9 @@
     min-width: 0px;
     padding: 6px 24px;
     border-radius: 14px;
-    background: rgba(0,229,255,0.07);
-    border: 1px solid rgba(0,229,255,0.35);
-    box-shadow: 0 0 30px rgba(0,229,255,0.06);
+    background: #FFFFFF;
+    border: 1px solid rgba(3,105,161,0.22);
+    box-shadow: 0 6px 20px rgba(15,23,42,0.05);
     text-align: center;
     overflow: hidden;
     transition: all .25s ease;
@@ -348,14 +349,14 @@
 /* ── NAV BOX BUTTONS ── */
 .nav-box-group {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 14px;
-  margin-top: 16px;
-  margin-bottom: 10px;
+  margin: 16px auto 10px;
   position: relative;
   z-index: 1;
-  max-width: 100%;
-  padding: 0 5%;
+  width: 100%;
+  max-width: 720px;
+  padding: 0;
 }
 
 .nav-box-btn {
@@ -363,8 +364,9 @@
   width: 100%;
   height: 140px;
   border-radius: 18px;
-  background: rgba(0,229,255,0.05);
-  border: 1px solid rgba(0,229,255,0.18);
+  background: #FFFFFF;
+  border: 1px solid rgba(15,23,42,0.12);
+  box-shadow: 0 6px 22px rgba(15,23,42,0.05);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -407,7 +409,7 @@
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #F1F5F9;
+  color: #0F172A;
   text-transform: uppercase;
 }
 
@@ -424,7 +426,7 @@
 }
 a.nav-box-btn, a.nav-box-btn:hover, a.nav-box-btn:visited {
   text-decoration: none !important;
-  color: #F1F5F9;
+  color: #0F172A;
 }
 
 /* ── CONFETTI ── */
@@ -476,6 +478,8 @@ a.nav-box-btn, a.nav-box-btn:hover, a.nav-box-btn:visited {
 .overlay-header {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: 8px;
   margin-bottom: 32px;
   padding-top: 10px;
@@ -545,8 +549,8 @@ a.nav-box-btn, a.nav-box-btn:hover, a.nav-box-btn:visited {
   flex-direction: column;
   border-radius: 14px;
   overflow: hidden;
-  background: #1a1a1a;
-  border: 1px solid #2a2a2a;
+  background: #FFFFFF;
+  border: 1px solid rgba(15,23,42,0.12);
 }
 .poster-card img {
   width: 100%;
@@ -658,7 +662,7 @@ a.nav-box-btn, a.nav-box-btn:hover, a.nav-box-btn:visited {
     background: linear-gradient(135deg, var(--lime), var(--teal));
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
-  .stat-label { font-size:.6rem; color: var(--white);
+  .stat-label { font-size:.62rem; color: var(--muted); font-weight:600;
    letter-spacing: .07em; 
    text-transform: uppercase; 
    margin-bottom: 3px;
@@ -717,9 +721,9 @@ a.nav-box-btn, a.nav-box-btn:hover, a.nav-box-btn:visited {
     animation: fadeUp 0.6s 0.4s ease both;
   }
   .btn-primary {
-    background: rgba(0,229,255,0.07);
-    border: 1px solid rgba(0,229,255,0.35);
-    box-shadow: 0 0 30px rgba(0,229,255,0.06);
+    background: #FFFFFF;
+    border: 1px solid rgba(3,105,161,0.22);
+    box-shadow: 0 6px 20px rgba(15,23,42,0.05);
     font-weight: 700; font-size:.8rem; letter-spacing: 0.02em;
     padding: 14px 28px; border-radius: 8px; border: none; cursor: pointer;
     
@@ -739,7 +743,7 @@ a.nav-box-btn, a.nav-box-btn:hover, a.nav-box-btn:visited {
     font-size: clamp(2rem, 5vw, 3.5rem);
     letter-spacing: -0.03em; margin-bottom: 1px;
   }
-  .section-sub { color: var(--muted); font-size: 1rem; max-width: 560px; line-height: 1.7; margin-bottom: 25px; }
+  .section-sub { color: var(--muted); font-size: 1rem; max-width: 560px; line-height: 1.7; margin: 0 auto 25px; }
 
   /* ─── SCOREBOARD ─── */
   #scoreboard { background: var(--off); }
@@ -814,7 +818,7 @@ a.nav-box-btn, a.nav-box-btn:hover, a.nav-box-btn:visited {
 
   /* Bar spans full width of team-info = from name start to score end */
   .score-bar-wrap {
-    height: 6px; width: 100%; background: rgba(255,255,255,0.06);
+    height: 6px; width: 100%; background: rgba(15,23,42,0.08);
     border-radius: 100px; overflow: hidden; margin-bottom: 6px;
   }
   .score-bar {
@@ -1094,9 +1098,9 @@ a.nav-box-btn, a.nav-box-btn:hover, a.nav-box-btn:visited {
   /* ─── FOOTER ─── */
   footer {
     background: var(--dark); border-top: 1px solid var(--border);
-    padding: 10px 3%;        
-    display: flex; justify-content: space-between; align-items: center;
-    flex-wrap: wrap; gap: 20px;
+    padding: 28px 5%;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; gap: 12px;
   }
   .footer-logo { font-family: 'poppins',
    sans-serif; font-weight: 800; font-size: 1rem; margin-top: 23px; }
@@ -1254,9 +1258,9 @@ a.nav-box-btn, a.nav-box-btn:hover, a.nav-box-btn:visited {
 </head>
 <body>
 
-<nav style="position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 5%;background:rgba(10,14,26,0.88);backdrop-filter:blur(12px);border-bottom:1px solid #2a2a2a;">
+<nav style="position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 5%;background:rgba(255,253,247,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(15,23,42,0.1);">
   <div id="scroll-progress-bar"></div>
-  <a href="#home" style="text-decoration:none;color:#F1F5F9;font-family:'Poppins',sans-serif;font-weight:700;font-size:17px;">Cognizia</a>
+  <a href="#home" style="text-decoration:none;color:#0F172A;font-family:'Poppins',sans-serif;font-weight:700;font-size:17px;">Cognizia</a>
   <button id="sidebar-toggle" onclick="openSidebar()" aria-label="Open menu">
     <span></span><span></span><span></span>
   </button>
@@ -1291,28 +1295,27 @@ a.nav-box-btn, a.nav-box-btn:hover, a.nav-box-btn:visited {
 <section id="home" class="hero">
   <div class="hero-bg"></div>
   
-  <div style="font-family: 'Times New Roman',Times, serif; position: relative; z-index: 1;">
+  <div style="font-family: 'Times New Roman',Times, serif; position: relative; z-index: 1; width: 100%; max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center;">
   <div class="hero-tag">✦ COGNIZIA ✦</div>
  
   <!-- =========================================================
        PASTE YOUR NEW IMAGE LINK BELOW (inside src="...")
        ========================================================= -->
-  <div id="heroImageSlot" style="position:relative; z-index:1; margin-bottom:18px; margin-top:15px; text-align:center;">
+  <div id="heroImageSlot" style="position:relative; z-index:1; width:100%; margin:15px auto 18px; text-align:center;">
     <img 
       id="heroCustomImg"
-      src=""
-      alt="Event Logo"
+      src="https://iili.io/on4WLCb.png"
+      alt="Cognizia"
       style="
         width: 90%;
         max-width: 800px;
         height: auto;
-        display: none;
+        display: block;
         margin: 0 auto;
-        mix-blend-mode: screen;
       "
     >
     <div id="heroImgPlaceholder" style="
-      display: flex;
+      display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
@@ -1993,7 +1996,7 @@ function showFpParticipants() {
       animation:fadeInUp 0.4s ease both;animation-delay:${i*0.12}s;">
       <div style="font-size:2.6rem">${medals[i].emoji}</div>
       <div style="font-size:0.72rem;font-weight:700;letter-spacing:2px;color:${medals[i].color};text-transform:uppercase">${medals[i].label}</div>
-      <div style="font-size:1.1rem;font-weight:700;color:#fff;text-align:center;font-family:'Poppins',sans-serif">${w.name}</div>
+      <div style="font-size:1.1rem;font-weight:700;color:#0F172A;text-align:center;font-family:'Poppins',sans-serif">${w.name}</div>
       <div style="font-size:0.8rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase">${w.sector}</div>
       
     </div>
