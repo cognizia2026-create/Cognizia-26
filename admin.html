@@ -380,24 +380,28 @@ body {
 }
 </style>
 
-<script>
-  // ── SIMPLE TEST CREDENTIALS ──
-  const TEST_EMAIL = 'admin@cognizia.com';
-  const TEST_PASS  = '123456';
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
-  // ── 12 RESULT POSTER TEMPLATE SLOTS ──
-  const DEFAULT_TEMPLATES = {
-    template_1:  '', template_2:  '', template_3:  '', template_4:  '',
-    template_5:  '', template_6:  '', template_7:  '', template_8:  '',
-    template_9:  '', template_10: '', template_11: '', template_12: ''
+  // =========================================================================
+  // PASTE YOUR NEW FIREBASE PROJECT CONFIG BELOW
+  // =========================================================================
+  const firebaseConfig = {
+    apiKey: "AIzaSyBQP67SvZ44CWsxx37IDuCAvjhiz2olxoI",
+    authDomain: "cognizia-26.firebaseapp.com",
+    databaseURL: "https://cognizia-26-default-rtdb.firebaseio.com",
+    projectId: "cognizia-26",
+    storageBucket: "cognizia-26.firebasestorage.app",
+    messagingSenderId: "971742287247",
+    appId: "1:971742287247:web:822413838960dd592567fa",
+    measurementId: "G-Z1YWF2CSP9"
   };
 
-  function getTemplates() {
-    try {
-      const saved = JSON.parse(localStorage.getItem('cognizia_templates') || '{}');
-      return { ...DEFAULT_TEMPLATES, ...saved };
-    } catch (e) { return { ...DEFAULT_TEMPLATES }; }
-  }
+  const app  = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db   = getDatabase(app);
 
   // ── TEAMS ──
   const SECTORS = ['Team Samarkand', 'Team Damascus', 'Team Cordova'];
@@ -442,26 +446,6 @@ body {
     ]
   };
 
-  if (!localStorage.getItem('cognizia_v2_seeded')) {
-    localStorage.setItem('cognizia_scoreboard', JSON.stringify({
-      team_samarkand: { score: 120, name: 'Team Samarkand' },
-      team_damascus: { score: 135, name: 'Team Damascus' },
-      team_cordova: { score: 110, name: 'Team Cordova' },
-      _meta: { rcText: 'After 3 Results' }
-    }));
-    localStorage.setItem('cognizia_winners', JSON.stringify({
-      'SENIOR': {
-        'READING_MALAYALAM': {
-          p1: { name: 'Ameen', sector: 'Team Damascus' },
-          p2: { name: 'Rihan', sector: 'Team Samarkand' },
-          p3: { name: 'Salman', sector: 'Team Cordova' },
-          template: 'template_1'
-        }
-      }
-    }));
-    localStorage.setItem('cognizia_v2_seeded', '1');
-  }
-
   const TAB_HEADERS = {
     'tab-scores': {
       eyebrow: 'SCOREBOARD',
@@ -490,42 +474,36 @@ body {
     }
   };
 
-  function checkAuth() {
-    const loggedIn = localStorage.getItem('cognizia_admin_logged_in') === 'true';
-    if (loggedIn) {
+  let initialized = false;
+
+  onAuthStateChanged(auth, user => {
+    if (user) {
       document.getElementById('loginScreen').style.display = 'none';
       document.getElementById('dashboard').style.display   = 'block';
-      document.getElementById('userEmail').textContent = 'Admin';
-      init();
+      document.getElementById('userEmail').textContent = user.email || 'Admin';
+      if (!initialized) {
+        initialized = true;
+        init();
+      }
     } else {
       document.getElementById('loginScreen').style.display = 'flex';
       document.getElementById('dashboard').style.display   = 'none';
     }
-  }
+  });
 
-  window.autoFillLogin = () => {
-    document.getElementById('email').value = TEST_EMAIL;
-    document.getElementById('pass').value  = TEST_PASS;
-    document.getElementById('loginErr').textContent = '';
-  };
-
-  window.doLogin = () => {
+  window.doLogin = async () => {
     const email = document.getElementById('email').value.trim();
     const pass  = document.getElementById('pass').value;
     const errEl = document.getElementById('loginErr');
     errEl.textContent = '';
-    if (email === TEST_EMAIL && pass === TEST_PASS) {
-      localStorage.setItem('cognizia_admin_logged_in', 'true');
-      checkAuth();
-    } else {
-      errEl.textContent = 'Invalid credentials. Click "Auto Fill" to use test login.';
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+    } catch (e) {
+      errEl.textContent = 'Login failed: ' + e.message;
     }
   };
 
-  window.doLogout = () => {
-    localStorage.removeItem('cognizia_admin_logged_in');
-    checkAuth();
-  };
+  window.doLogout = () => signOut(auth);
 
   window.switchTab = (id) => {
     document.querySelectorAll('.main-tab-btn').forEach(b => {
@@ -542,27 +520,26 @@ body {
     }
   };
 
-  function updateKPIs() {
-    const sb = JSON.parse(localStorage.getItem('cognizia_scoreboard') || '{}');
+  function updateKPIs(sbData, posterCount) {
+    const sb = sbData || {};
     const rows = Object.keys(SECTOR_KEYS).map(name => ({
       name,
       score: sb[SECTOR_KEYS[name]]?.score ?? 0
     })).sort((a, b) => b.score - a.score);
 
-    const leader = rows[0] ? `${rows[0].name}` : '—';
+    const leader = rows[0] ? rows[0].name : '—';
     const leaderPts = rows[0] ? rows[0].score : 0;
-
-    let posterCount = 0;
-    try { posterCount = (JSON.parse(localStorage.getItem('cognizia_posters') || '[]') || []).length; } catch(e) {}
 
     const k1 = document.getElementById('kpiTeams');
     const k2 = document.getElementById('kpiLeader');
     const k3 = document.getElementById('kpiProgs');
-    const pc = document.getElementById('posterCountBadge');
     if (k1) k1.textContent = Object.keys(SECTOR_KEYS).length;
     if (k2) k2.textContent = `${leader} (${leaderPts})`;
     if (k3) k3.textContent = Object.values(PROGRAMME_DATA).reduce((a, b) => a + b.length, 0);
-    if (pc) pc.textContent = `(${posterCount})`;
+    if (typeof posterCount === 'number') {
+      const pc = document.getElementById('posterCountBadge');
+      if (pc) pc.textContent = `(${posterCount})`;
+    }
   }
 
   function init() {
@@ -574,7 +551,6 @@ body {
     switchTab('tab-scores');
     loadAll();
     loadPosters();
-    updateKPIs();
   }
 
   function renderScoresSorted(d) {
@@ -608,29 +584,34 @@ body {
   }
 
   function loadAll() {
-    const sb = JSON.parse(localStorage.getItem('cognizia_scoreboard') || '{}');
-    renderScoresSorted(sb);
-    const meta = sb['_meta'] || {};
-    if (document.getElementById('rcText')) {
-      document.getElementById('rcText').value = meta.rcText ?? 'After 0 Results';
-      updatePreview();
-    }
+    onValue(ref(db, 'scoreboard'), snap => {
+      const sb = snap.val() || {};
+      renderScoresSorted(sb);
+      updateKPIs(sb);
+      const meta = sb['_meta'] || {};
+      if (document.getElementById('rcText')) {
+        document.getElementById('rcText').value = meta.rcText ?? 'After 0 Results';
+        updatePreview();
+      }
+    });
 
-    const wd = JSON.parse(localStorage.getItem('cognizia_winners') || '{}');
-    Object.keys(PROGRAMME_DATA).forEach(cat => {
-      PROGRAMME_DATA[cat].forEach(prog => {
-        const key = safeKey(cat + '__' + prog);
-        const entry = wd[cat] && wd[cat][safeKey(prog)];
-        if (!entry) return;
-        [1,2,3].forEach(place => {
-          const p = entry['p' + place] || {};
-          const ne = document.getElementById('w_name_' + key + '_' + place);
-          const se = document.getElementById('w_sect_' + key + '_' + place);
-          if (ne) ne.value = p.name || '';
-          if (se) se.value = p.sector || '';
+    onValue(ref(db, 'winners'), snap => {
+      const wd = snap.val() || {};
+      Object.keys(PROGRAMME_DATA).forEach(cat => {
+        PROGRAMME_DATA[cat].forEach(prog => {
+          const key = safeKey(cat + '__' + prog);
+          const entry = wd[cat] && wd[cat][safeKey(prog)];
+          if (!entry) return;
+          [1,2,3].forEach(place => {
+            const p = entry['p' + place] || {};
+            const ne = document.getElementById('w_name_' + key + '_' + place);
+            const se = document.getElementById('w_sect_' + key + '_' + place);
+            if (ne) ne.value = p.name || '';
+            if (se) se.value = p.sector || '';
+          });
+          const te = document.getElementById('w_tpl_' + key);
+          if (te) te.value = entry.template || '';
         });
-        const te = document.getElementById('w_tpl_' + key);
-        if (te) te.value = entry.template || '';
       });
     });
   }
@@ -675,12 +656,12 @@ body {
     if (prev) prev.textContent = val || 'After 0 Results';
   };
 
-  window.saveResultText = () => {
+  window.saveResultText = async () => {
     const text = document.getElementById('rcText').value.trim();
-    const sb = JSON.parse(localStorage.getItem('cognizia_scoreboard') || '{}');
-    sb['_meta'] = { rcText: text };
-    localStorage.setItem('cognizia_scoreboard', JSON.stringify(sb));
-    showToast('✓ Result text saved');
+    try {
+      await set(ref(db, 'scoreboard/_meta'), { rcText: text });
+      showToast('✓ Result text saved to Firebase');
+    } catch (e) { showToast('Error: ' + e.message, true); }
   };
 
   function buildWinnersTab() {
@@ -691,7 +672,7 @@ body {
 
     const info = document.createElement('div');
     info.className = 'info-box';
-    info.innerHTML = 'Enter winner names and select their team for each programme. Click <strong>Save Category</strong> to update.';
+    info.innerHTML = 'Enter winner names, select their team, and pick the poster template for each programme. Click <strong>Save Category</strong> to update Firebase.';
     wrap.appendChild(info);
 
     const catTabs = document.createElement('div');
@@ -759,7 +740,7 @@ body {
     document.getElementById('catpanel_' + safeKey(cat))?.classList.add('active');
   };
 
-  window.saveCategory = (cat) => {
+  window.saveCategory = async (cat) => {
     const progs = PROGRAMME_DATA[cat];
     const updates = {};
     for (const prog of progs) {
@@ -773,10 +754,10 @@ body {
       entry.template = document.getElementById('w_tpl_' + key)?.value || '';
       updates[safeKey(prog)] = entry;
     }
-    const wd = JSON.parse(localStorage.getItem('cognizia_winners') || '{}');
-    wd[cat] = updates;
-    localStorage.setItem('cognizia_winners', JSON.stringify(wd));
-    showToast('✓ ' + cat + ' saved');
+    try {
+      await set(ref(db, 'winners/' + cat), updates);
+      showToast('✓ ' + cat + ' saved to Firebase');
+    } catch (e) { showToast('Error: ' + e.message, true); }
   };
 
   function showToast(msg, isErr) {
@@ -787,26 +768,25 @@ body {
     setTimeout(() => t.classList.remove('show'), 2500);
   }
 
-  window.saveScore = (key, name) => {
+  window.saveScore = async (key, name) => {
     const val = parseInt(document.getElementById('score_' + key)?.value) || 0;
-    const sb = JSON.parse(localStorage.getItem('cognizia_scoreboard') || '{}');
-    sb[key] = { score: val, name };
-    localStorage.setItem('cognizia_scoreboard', JSON.stringify(sb));
-    renderScoresSorted(sb);
-    updateKPIs();
-    showToast('✓ ' + name + ' saved');
+    try {
+      await set(ref(db, 'scoreboard/' + key), { score: val, name });
+      showToast('✓ ' + name + ' saved');
+    } catch (e) { showToast('Error: ' + e.message, true); }
   };
 
-  window.saveAllScores = () => {
-    const sb = JSON.parse(localStorage.getItem('cognizia_scoreboard') || '{}');
-    Object.entries(SECTOR_KEYS).forEach(([name, key]) => {
-      const val = parseInt(document.getElementById('score_' + key)?.value) || 0;
-      sb[key] = { score: val, name };
-    });
-    localStorage.setItem('cognizia_scoreboard', JSON.stringify(sb));
-    renderScoresSorted(sb);
-    updateKPIs();
-    showToast('✓ All scores saved!');
+  window.saveAllScores = async () => {
+    const btn = document.getElementById('saveAllScoresBtn');
+    if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
+    try {
+      for (const [name, key] of Object.entries(SECTOR_KEYS)) {
+        const val = parseInt(document.getElementById('score_' + key)?.value) || 0;
+        await set(ref(db, 'scoreboard/' + key), { score: val, name });
+      }
+      showToast('✓ All scores saved to Firebase!');
+    } catch (e) { showToast('Error: ' + e.message, true); }
+    finally { if (btn) { btn.disabled = false; btn.textContent = '💾 Save All Scores'; } }
   };
 
   function buildPostersTab() {
@@ -844,37 +824,39 @@ body {
     list.appendChild(row);
   };
 
-  window.removePosterField = (btn) => {
+  window.removePosterField = async (btn) => {
     btn.closest('div').remove();
-    savePosters();
-    showToast('✓ Poster removed!');
+    await savePosters();
   };
 
-  window.savePosters = () => {
+  window.savePosters = async () => {
     const inputs = document.querySelectorAll('#posterUrlsList input');
     const urls = Array.from(inputs).map(i => i.value.trim()).filter(Boolean);
-    localStorage.setItem('cognizia_posters', JSON.stringify(urls));
-    updateKPIs();
-    showToast(urls.length ? '✓ ' + urls.length + ' poster(s) saved!' : '✓ Posters cleared!');
+    try {
+      await set(ref(db, 'posters'), urls.length ? urls : null);
+      showToast(urls.length ? '✓ ' + urls.length + ' poster(s) saved!' : '✓ Posters cleared!');
+    } catch (e) { showToast('Error: ' + e.message, true); }
   };
 
   function loadPosters() {
-    let urls = [];
-    try { urls = JSON.parse(localStorage.getItem('cognizia_posters') || '[]') || []; } catch(e) {}
-    const list = document.getElementById('posterUrlsList');
-    if (!list) return;
-    list.innerHTML = '';
-    urls.forEach(url => addPosterField(url));
+    onValue(ref(db, 'posters'), snap => {
+      const urls = snap.val() || [];
+      const list = document.getElementById('posterUrlsList');
+      if (list) {
+        list.innerHTML = '';
+        if (Array.isArray(urls)) urls.forEach(url => addPosterField(url));
+      }
+      updateKPIs(null, Array.isArray(urls) ? urls.length : 0);
+    });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('pass')?.addEventListener('keydown', e => {
       if (e.key === 'Enter') window.doLogin();
     });
-    checkAuth();
   });
 
-  // ── BUILD POSTER LAYOUT TAB (EDIT TEXT & IMAGE FOR EACH OF THE 12 TEMPLATES) ──
+  // ── BUILD POSTER LAYOUT TAB (12 TEMPLATES) ──
   const EP_TEMPLATES = Array.from({ length: 12 }, (_, i) => `template_${i + 1}`);
   let currentEPTpl = 'template_1';
   let epTemplateImgs = {};
@@ -1000,17 +982,15 @@ body {
   };
 
   function loadEPTplSettings(tpl) {
-    const all = JSON.parse(localStorage.getItem('cognizia_ep_settings') || '{}');
-    const s = all[tpl];
-    if (s) applyEPSettings(s);
-    else setDefaultSliders();
+    get(ref(db, 'epSettings/' + tpl)).then(snap => {
+      const s = snap.val();
+      if (s) applyEPSettings(s);
+      else setDefaultSliders();
 
-    const tpls = getTemplates();
-    const urlEl = document.getElementById('ep_template_url');
-    if (urlEl) {
-      urlEl.value = (s && s.template_url) ? s.template_url : (tpls[tpl] || '');
-    }
-    loadCurrentTemplateAndDraw();
+      const urlEl = document.getElementById('ep_template_url');
+      if (urlEl) urlEl.value = (s && s.template_url) ? s.template_url : '';
+      loadCurrentTemplateAndDraw();
+    });
   }
 
   window.loadCurrentTemplateAndDraw = function() {
@@ -1126,7 +1106,7 @@ body {
     });
   };
 
-  window.saveEPSettings = () => {
+  window.saveEPSettings = async () => {
     const keys = [
       'category_x','category_y','category_size','category_color','category_rot','category_font',
       'programme_x','programme_y','programme_size','programme_color','programme_rot','programme_font',
@@ -1142,15 +1122,10 @@ body {
     const tplUrl = urlEl ? urlEl.value.trim() : '';
     if (tplUrl) settings.template_url = tplUrl;
 
-    const all = JSON.parse(localStorage.getItem('cognizia_ep_settings') || '{}');
-    all[currentEPTpl] = settings;
-    localStorage.setItem('cognizia_ep_settings', JSON.stringify(all));
-
-    const tpls = getTemplates();
-    tpls[currentEPTpl] = tplUrl;
-    localStorage.setItem('cognizia_templates', JSON.stringify(tpls));
-
-    showToast('✓ Saved layout for ' + tplLabel(currentEPTpl) + '!');
+    try {
+      await set(ref(db, 'epSettings/' + currentEPTpl), settings);
+      showToast('✓ Saved ' + tplLabel(currentEPTpl) + ' to Firebase!');
+    } catch (e) { showToast('Error: ' + e.message, true); }
   };
 </script>
 </head>
@@ -1169,13 +1144,7 @@ body {
       <label>Password</label>
       <input type="password" id="pass" placeholder="••••••••" autocomplete="current-password"/>
     </div>
-    <div style="display:flex;gap:10px;margin-top:6px;">
-      <button class="login-btn" style="flex:1;" onclick="doLogin()">Sign In</button>
-      <button type="button" class="autofill-btn" onclick="autoFillLogin()">Auto Fill</button>
-    </div>
-    <div style="margin-top:12px;font-size:0.78rem;color:var(--muted);text-align:center;">
-      Test login: <code style="color:var(--blue);font-weight:700;">admin@cognizia.com</code> / <code style="color:var(--blue);font-weight:700;">123456</code>
-    </div>
+    <button class="login-btn" style="margin-top:6px;" onclick="doLogin()">Sign In</button>
     <div id="loginErr"></div>
   </div>
 </div>
