@@ -2144,7 +2144,7 @@ if (!track || !dotsWrap) return;
   const firebaseConfig = {
     apiKey: "AIzaSyBQP67SvZ44CWsxx37IDuCAvjhiz2olxoI",
     authDomain: "cognizia-26.firebaseapp.com",
-    databaseURL: "https://cognizia-26-default-rtdb.firebaseio.com",
+    databaseURL: "https://cognizia-26-default-rtdb.asia-southeast1.firebasedatabase.app",
     projectId: "cognizia-26",
     storageBucket: "cognizia-26.firebasestorage.app",
     messagingSenderId: "971742287247",
@@ -2236,6 +2236,7 @@ if (!track || !dotsWrap) return;
     });
   }
 
+  window.refreshScoreboardUI = () => { isVisible = true; renderScoreboard(); if (latestDataMap) triggerAnimations(); };
   renderScoreboard();
 
   // ── LIVE SCOREBOARD LISTENER ──
@@ -2244,7 +2245,8 @@ if (!track || !dotsWrap) return;
     const meta = latestDataMap['_meta'] || {};
     const rcEl = document.getElementById('resultCount');
     if (rcEl) rcEl.textContent = meta.rcText || 'After 0 Results';
-    renderScoreboard();
+    window.refreshScoreboardUI = () => { isVisible = true; renderScoreboard(); if (latestDataMap) triggerAnimations(); };
+  renderScoreboard();
   });
 
   // ── LIVE GALLERY POSTERS LISTENER ──
@@ -2326,6 +2328,7 @@ function openOverlay(id) {
   window.scrollTo(0,0);
   if (id === 'overlay-scoreboard') {
     triggerConfetti();
+    if (window.refreshScoreboardUI) window.refreshScoreboardUI();
   }
 }
 
