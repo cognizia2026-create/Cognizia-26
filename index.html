@@ -1580,60 +1580,13 @@ window.openEPoster = function(category, programme) {
   const img = new Image();
   img.crossOrigin = 'anonymous';
 
-  // Read template chosen for this specific result in Winners, plus its layout from Poster Layout
-  let chosenTpl = 'template_1';
-  try {
-    const wd = JSON.parse(localStorage.getItem('cognizia_winners') || '{}');
-    const entry = wd[category] && wd[category][safeProgKey];
-    if (entry && entry.template) chosenTpl = entry.template;
-  } catch (e) {}
-
-  let fs = {};
-  try {
-    const allSettings = JSON.parse(localStorage.getItem('cognizia_ep_settings') || '{}');
-    fs = allSettings[chosenTpl] || {};
-  } catch (e) {}
-
-  // Reset EP to defaults then apply saved settings
+  // Reset EP to defaults
   EP.category.x=0.30; EP.category.y=0.22; EP.category.size=0.038; EP.category.color='#444444'; EP.category.font='Arial'; EP.category.rot=0;
   EP.programme.x=0.30; EP.programme.y=0.28; EP.programme.size=0.052; EP.programme.color='#1a1a2e'; EP.programme.font='Arial'; EP.programme.rot=0;
   EP.winners.nameX=0.12; EP.winners.firstY=0.44; EP.winners.nameSize=0.048; EP.winners.gap=0.115; EP.winners.nameColor='#1a1a2e'; EP.winners.nameFont='Arial'; EP.winners.nameRot=0;
   EP.winners.sectorX=0.12; EP.winners.sectorOffsetY=0.052; EP.winners.sectorSize=0.032; EP.winners.sectorColor='#666666'; EP.winners.sectorFont='Arial'; EP.winners.sectorRot=0;
 
-  if (fs.category_x != null) EP.category.x = parseFloat(fs.category_x);
-  if (fs.category_y != null) EP.category.y = parseFloat(fs.category_y);
-  if (fs.category_size != null) EP.category.size = parseFloat(fs.category_size);
-  if (fs.category_color != null) EP.category.color = fs.category_color;
-  if (fs.category_font != null) EP.category.font = fs.category_font;
-  if (fs.category_rot != null) EP.category.rot = parseFloat(fs.category_rot);
-  if (fs.programme_x != null) EP.programme.x = parseFloat(fs.programme_x);
-  if (fs.programme_y != null) EP.programme.y = parseFloat(fs.programme_y);
-  if (fs.programme_size != null) EP.programme.size = parseFloat(fs.programme_size);
-  if (fs.programme_color != null) EP.programme.color = fs.programme_color;
-  if (fs.programme_font != null) EP.programme.font = fs.programme_font;
-  if (fs.programme_rot != null) EP.programme.rot = parseFloat(fs.programme_rot);
-  if (fs.winners_nameX != null) EP.winners.nameX = parseFloat(fs.winners_nameX);
-  if (fs.winners_firstY != null) EP.winners.firstY = parseFloat(fs.winners_firstY);
-  if (fs.winners_nameSize != null) EP.winners.nameSize = parseFloat(fs.winners_nameSize);
-  if (fs.winners_gap != null) EP.winners.gap = parseFloat(fs.winners_gap);
-  if (fs.winners_nameColor != null) EP.winners.nameColor = fs.winners_nameColor;
-  if (fs.winners_name_font != null) EP.winners.nameFont = fs.winners_name_font;
-  if (fs.winners_nameRot != null) EP.winners.nameRot = parseFloat(fs.winners_nameRot);
-  if (fs.winners_sectorX != null) EP.winners.sectorX = parseFloat(fs.winners_sectorX);
-  if (fs.winners_sectorOffsetY != null) EP.winners.sectorOffsetY = parseFloat(fs.winners_sectorOffsetY);
-  if (fs.winners_sectorSize != null) EP.winners.sectorSize = parseFloat(fs.winners_sectorSize);
-  if (fs.winners_sectorColor != null) EP.winners.sectorColor = fs.winners_sectorColor;
-  if (fs.winners_sector_font != null) EP.winners.sectorFont = fs.winners_sector_font;
-  if (fs.winners_sectorRot != null) EP.winners.sectorRot = parseFloat(fs.winners_sectorRot);
-
-  // Resolve template URL from the selected template slot
-  let templateURL = (fs.template_url || '').trim();
-  if (!templateURL) {
-    try {
-      const templates = JSON.parse(localStorage.getItem('cognizia_templates') || '{}');
-      templateURL = (templates[chosenTpl] || '').trim();
-    } catch (e) {}
-  }
+  const chosenTpl = (window.winnerTemplates && window.winnerTemplates[category] && window.winnerTemplates[category][safeProgKey]) || 'template_1';
 
   function renderPosterCanvas(bgImg) {
     const canvas = document.getElementById('eposter-canvas');
@@ -1645,11 +1598,9 @@ window.openEPoster = function(category, programme) {
     if (bgImg) {
       ctx.drawImage(bgImg, 0, 0, W, H);
     } else {
-      // Clean fallback blue canvas when no template URL has been pasted yet
       const grad = ctx.createLinearGradient(0, 0, W, H);
-      grad.addColorStop(0, '#0A0E1A');
-      grad.addColorStop(0.5, '#1a1a2e');
-      grad.addColorStop(1, '#00E5FF');
+      grad.addColorStop(0, '#0A4158');
+      grad.addColorStop(1, '#0284C7');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
     }
@@ -1664,7 +1615,7 @@ window.openEPoster = function(category, programme) {
     }
 
     ctx.font = `${Math.round(W * EP.category.size)}px '${EP.category.font}', sans-serif`;
-    ctx.fillStyle = bgImg ? EP.category.color : '#888';
+    ctx.fillStyle = bgImg ? EP.category.color : '#BAE6FD';
     ctx.textAlign = 'left';
     drawRot(category.toUpperCase(), W * EP.category.x, H * EP.category.y, EP.category.rot);
 
@@ -1680,18 +1631,56 @@ window.openEPoster = function(category, programme) {
       ctx.textAlign = 'left';
       drawRot(w.name, W * EP.winners.nameX, y, EP.winners.nameRot);
       ctx.font = `${Math.round(W * EP.winners.sectorSize)}px '${EP.winners.sectorFont}', sans-serif`;
-      ctx.fillStyle = bgImg ? EP.winners.sectorColor : '#00E5FF';
+      ctx.fillStyle = bgImg ? EP.winners.sectorColor : '#FDE68A';
       drawRot(w.sector, W * EP.winners.sectorX, y + H * EP.winners.sectorOffsetY, EP.winners.sectorRot);
     });
   }
 
-  if (templateURL) {
-    img.onload = function() { renderPosterCanvas(img); };
-    img.onerror = function() { renderPosterCanvas(null); };
-    img.src = templateURL + (templateURL.includes('?') ? '&' : '?') + 't=' + Date.now();
-  } else {
-    renderPosterCanvas(null);
-  }
+  (async () => {
+    let templateURL = '';
+    try {
+      if (window._db && window._get && window._ref) {
+        const epSnap = await window._get(window._ref(window._db, 'epSettings/' + chosenTpl));
+        const fs = epSnap.val();
+        if (fs) {
+          if (fs.template_url) templateURL = fs.template_url.trim();
+          if (fs.category_x != null) EP.category.x = parseFloat(fs.category_x);
+          if (fs.category_y != null) EP.category.y = parseFloat(fs.category_y);
+          if (fs.category_size != null) EP.category.size = parseFloat(fs.category_size);
+          if (fs.category_color != null) EP.category.color = fs.category_color;
+          if (fs.category_font != null) EP.category.font = fs.category_font;
+          if (fs.category_rot != null) EP.category.rot = parseFloat(fs.category_rot);
+          if (fs.programme_x != null) EP.programme.x = parseFloat(fs.programme_x);
+          if (fs.programme_y != null) EP.programme.y = parseFloat(fs.programme_y);
+          if (fs.programme_size != null) EP.programme.size = parseFloat(fs.programme_size);
+          if (fs.programme_color != null) EP.programme.color = fs.programme_color;
+          if (fs.programme_font != null) EP.programme.font = fs.programme_font;
+          if (fs.programme_rot != null) EP.programme.rot = parseFloat(fs.programme_rot);
+          if (fs.winners_nameX != null) EP.winners.nameX = parseFloat(fs.winners_nameX);
+          if (fs.winners_firstY != null) EP.winners.firstY = parseFloat(fs.winners_firstY);
+          if (fs.winners_nameSize != null) EP.winners.nameSize = parseFloat(fs.winners_nameSize);
+          if (fs.winners_gap != null) EP.winners.gap = parseFloat(fs.winners_gap);
+          if (fs.winners_nameColor != null) EP.winners.nameColor = fs.winners_nameColor;
+          if (fs.winners_name_font != null) EP.winners.nameFont = fs.winners_name_font;
+          if (fs.winners_nameRot != null) EP.winners.nameRot = parseFloat(fs.winners_nameRot);
+          if (fs.winners_sectorX != null) EP.winners.sectorX = parseFloat(fs.winners_sectorX);
+          if (fs.winners_sectorOffsetY != null) EP.winners.sectorOffsetY = parseFloat(fs.winners_sectorOffsetY);
+          if (fs.winners_sectorSize != null) EP.winners.sectorSize = parseFloat(fs.winners_sectorSize);
+          if (fs.winners_sectorColor != null) EP.winners.sectorColor = fs.winners_sectorColor;
+          if (fs.winners_sector_font != null) EP.winners.sectorFont = fs.winners_sector_font;
+          if (fs.winners_sectorRot != null) EP.winners.sectorRot = parseFloat(fs.winners_sectorRot);
+        }
+      }
+    } catch (e) { console.error('Firebase epSettings load error:', e); }
+
+    if (templateURL) {
+      img.onload = function() { renderPosterCanvas(img); };
+      img.onerror = function() { renderPosterCanvas(null); };
+      img.src = templateURL + (templateURL.includes('?') ? '&' : '?') + 't=' + Date.now();
+    } else {
+      renderPosterCanvas(null);
+    }
+  })();
 };
 window.closeEPoster = function() {
   document.getElementById('eposter-modal').style.display = 'none';
@@ -2145,34 +2134,35 @@ if (!track || !dotsWrap) return;
  })();
   </script>
 
-<script>
-// ── LOCAL STORAGE DATA LAYER (No Firebase required for testing) ──
-(function() {
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getDatabase, ref, onValue, get } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+  // =========================================================================
+  // PASTE YOUR NEW FIREBASE PROJECT CONFIG BELOW
+  // =========================================================================
+  const firebaseConfig = {
+    apiKey: "AIzaSyBQP67SvZ44CWsxx37IDuCAvjhiz2olxoI",
+    authDomain: "cognizia-26.firebaseapp.com",
+    databaseURL: "https://cognizia-26-default-rtdb.firebaseio.com",
+    projectId: "cognizia-26",
+    storageBucket: "cognizia-26.firebasestorage.app",
+    messagingSenderId: "971742287247",
+    appId: "1:971742287247:web:822413838960dd592567fa",
+    measurementId: "G-Z1YWF2CSP9"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  window._db = db;
+  window._get = get;
+  window._ref = ref;
+
   const teams = [
     { key: 'team_samarkand', name: 'Team Samarkand', score: 0 },
     { key: 'team_damascus', name: 'Team Damascus', score: 0 },
     { key: 'team_cordova', name: 'Team Cordova', score: 0 },
   ];
-
-  // Seed sample test data once if empty so you can test immediately
-  if (!localStorage.getItem('cognizia_v2_seeded')) {
-    localStorage.setItem('cognizia_scoreboard', JSON.stringify({
-      team_samarkand: { score: 120, name: 'Team Samarkand' },
-      team_damascus: { score: 135, name: 'Team Damascus' },
-      team_cordova: { score: 110, name: 'Team Cordova' },
-      _meta: { rcText: 'After 3 Results' }
-    }));
-    localStorage.setItem('cognizia_winners', JSON.stringify({
-      'SENIOR': {
-        'READING_MALAYALAM': {
-          p1: { name: 'Ameen', sector: 'Team Damascus' },
-          p2: { name: 'Rihan', sector: 'Team Samarkand' },
-          p3: { name: 'Salman', sector: 'Team Cordova' }
-        }
-      }
-    }));
-    localStorage.setItem('cognizia_v2_seeded', '1');
-  }
 
   let latestDataMap = null;
   let isVisible = false;
@@ -2197,7 +2187,7 @@ if (!track || !dotsWrap) return;
     sortedTeams.forEach((team, index) => {
       const pos = index + 1;
       const pct = Math.round((team.score / maxScore) * 100);
-      let rankClass = '', rankIcon = '🏅', borderColor = 'rgba(0,229,255,0.18)', nameColor = '#F1F5F9', barBg = 'var(--teal)';
+      let rankClass = '', rankIcon = '🏅', borderColor = 'rgba(0,212,255,0.18)', nameColor = '#0F172A', barBg = 'var(--teal)';
       if (pos === 1) { rankClass = 'rank-1'; rankIcon = '🏆'; borderColor = 'rgba(217,119,6,0.4)'; nameColor = '#B45309'; barBg = 'linear-gradient(90deg, #B45309, #F59E0B)'; }
       else if (pos === 2) { rankClass = 'rank-2'; rankIcon = '🥈'; borderColor = 'rgba(71,85,105,0.35)'; nameColor = '#334155'; barBg = 'linear-gradient(90deg, #334155, #64748B)'; }
       else if (pos === 3) { rankClass = 'rank-3'; rankIcon = '🥉'; borderColor = 'rgba(194,65,12,0.35)'; nameColor = '#9A3412'; barBg = 'linear-gradient(90deg, #9A3412, #EA580C)'; }
@@ -2246,59 +2236,62 @@ if (!track || !dotsWrap) return;
     });
   }
 
-  function loadLocalData() {
-    try {
-      latestDataMap = JSON.parse(localStorage.getItem('cognizia_scoreboard') || '{}');
-    } catch (e) { latestDataMap = {}; }
-    const meta = (latestDataMap && latestDataMap['_meta']) || {};
+  renderScoreboard();
+
+  // ── LIVE SCOREBOARD LISTENER ──
+  onValue(ref(db, 'scoreboard'), (snap) => {
+    latestDataMap = snap.val() || {};
+    const meta = latestDataMap['_meta'] || {};
     const rcEl = document.getElementById('resultCount');
     if (rcEl) rcEl.textContent = meta.rcText || 'After 0 Results';
     renderScoreboard();
+  });
 
-    // Posters
-    let urls = [];
-    try { urls = JSON.parse(localStorage.getItem('cognizia_posters') || '[]') || []; } catch(e) {}
+  // ── LIVE GALLERY POSTERS LISTENER ──
+  onValue(ref(db, 'posters'), (snap) => {
+    const urls = snap.val() || [];
     const grid = document.getElementById('posterGrid');
-    if (grid) {
-      if (!urls.length) {
-        grid.innerHTML = '<div style="text-align:center;color:var(--muted);padding:40px;grid-column:1/-1;">No posters yet. Add poster links in Admin.</div>';
-      } else {
-        grid.innerHTML = urls.map((url, i) => `
-          <div class="poster-card">
-            <img src="${url}" alt="Poster ${i+1}" onclick="openLightbox(this.src)">
-            <div class="poster-actions">
-              <button onclick="downloadImage('${url}','cognizia-poster-${i+1}.jpg')" class="poster-btn download-btn">
-                <i class="fa-solid fa-download"></i> Save
-              </button>
-              <button onclick="shareImage('${url}','cognizia-poster-${i+1}.jpg')" class="poster-btn whatsapp-btn">
-                <i class="fa-brands fa-whatsapp"></i> Share
-              </button>
-            </div>
-          </div>
-        `).join('');
-      }
+    if (!grid) return;
+    if (!urls.length) {
+      grid.innerHTML = '<div style="text-align:center;color:var(--muted);padding:40px;grid-column:1/-1;">No posters yet.</div>';
+      return;
     }
+    grid.innerHTML = urls.map((url, i) => `
+      <div class="poster-card">
+        <img src="${url}" alt="Poster ${i+1}" onclick="openLightbox(this.src)">
+        <div class="poster-actions">
+          <button onclick="downloadImage('${url}','cognizia-poster-${i+1}.jpg')" class="poster-btn download-btn">
+            <i class="fa-solid fa-download"></i> Save
+          </button>
+          <button onclick="shareImage('${url}','cognizia-poster-${i+1}.jpg')" class="poster-btn whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Share
+          </button>
+        </div>
+      </div>
+    `).join('');
+  });
 
-    // Winners
-    let wd = {};
-    try { wd = JSON.parse(localStorage.getItem('cognizia_winners') || '{}'); } catch(e) {}
+  // ── LIVE WINNERS & TEMPLATE SELECTION LISTENER ──
+  window.winnerTemplates = {};
+  onValue(ref(db, 'winners'), (snap) => {
+    const d = snap.val() || {};
     window.winnersData = {};
-    Object.keys(wd).forEach(cat => {
+    window.winnerTemplates = {};
+    Object.keys(d).forEach(cat => {
       window.winnersData[cat] = {};
-      Object.keys(wd[cat]).forEach(progKey => {
-        const entry = wd[cat][progKey];
+      window.winnerTemplates[cat] = {};
+      Object.keys(d[cat]).forEach(progKey => {
+        const entry = d[cat][progKey];
         const arr = [];
         [1, 2, 3].forEach(n => {
           const p = entry['p' + n] || {};
           if (p.name) arr.push({ name: p.name, sector: p.sector || '' });
         });
         if (arr.length) window.winnersData[cat][progKey] = arr;
+        if (entry.template) window.winnerTemplates[cat][progKey] = entry.template;
       });
     });
-  }
-
-  loadLocalData();
-  window.addEventListener('storage', loadLocalData);
+  });
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -2312,7 +2305,6 @@ if (!track || !dotsWrap) return;
 
   const scoreboardSection = document.getElementById('overlay-scoreboard');
   if (scoreboardSection) observer.observe(scoreboardSection);
-})();
 </script>
 <script>
   function openSidebar() {
